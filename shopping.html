@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>식단선생 - 통합 장보기</title>
+    <style>
+        :root {
+            --brand: #2E7D5B;
+            --brand-dark: #236348;
+            --brand-soft: #E8F3EE;
+            --bg: #F5F7F6;
+            --surface: #FFFFFF;
+            --text: #18211D;
+            --text-muted: #5C6B64;
+            --text-subtle: #82918A;
+            --border: #E2E8E5;
+            --peach-bg: #FFF1E8;
+            --peach-text: #C85A27;
+            --radius-card: 14px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+            line-height: 1.4;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .app-shell {
+            max-width: 560px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-top: calc(58px + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* Fixed Top Navigation Bar */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        .top-nav-inner {
+            max-width: 560px;
+            margin: 0 auto;
+            height: 56px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-icon-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-icon-btn:active {
+            background: #EFF3F1;
+        }
+
+        .nav-icon-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.3px;
+            margin: 0;
+        }
+
+        /* Segmented Toggle */
+        .segment-wrap {
+            padding: 14px 16px 12px;
+            background: var(--surface);
+        }
+
+        .segmented {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background: #EEF1F0;
+            border-radius: var(--radius-pill);
+            padding: 4px;
+            gap: 2px;
+        }
+
+        .seg-btn {
+            height: 38px;
+            padding: 0 4px;
+            border: none;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            color: var(--text-subtle);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+        }
+
+        .seg-btn.active {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 2px 6px rgba(24, 33, 29, 0.08);
+        }
+
+        /* Info Summary Strip */
+        .summary-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 16px 10px 29px;
+            background: #F4F6F5;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: #495751;
+        }
+
+        .select-all-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .select-all-label.disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .summary-count {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Ingredient Rows */
+        .ing-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 16px 16px;
+        }
+
+        .ing-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 11px 12px;
+            transition: opacity 0.15s, background 0.15s;
+        }
+
+        .ing-row.checked {
+            background: #F9FBFA;
+            opacity: 0.65;
+        }
+
+        .ing-check-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .ing-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 1.8px solid #BFCAC4;
+            background: var(--surface);
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .ing-checkbox:checked {
+            background: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .ing-checkbox:checked::after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 11px;
+            border: solid #fff;
+            border-width: 0 2.3px 2.3px 0;
+            transform: rotate(45deg);
+        }
+
+        .ing-checkbox:indeterminate {
+            background: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .ing-checkbox:indeterminate::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 8.5px;
+            width: 11px;
+            height: 2.3px;
+            border-radius: 2px;
+            background: #fff;
+        }
+
+        .ing-text {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .ing-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            word-break: keep-all;
+        }
+
+        .ing-row.checked .ing-name {
+            text-decoration: line-through;
+            color: var(--text-subtle);
+        }
+
+        .ing-qty {
+            font-size: 12px;
+            font-weight: 700;
+            color: #46574F;
+            background: #EFF3F1;
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .ing-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-cp, .btn-pick {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .btn-cp {
+            background: var(--surface);
+            color: var(--brand);
+            border: 1.4px solid var(--brand);
+        }
+
+        .btn-pick {
+            background: var(--peach-bg);
+            color: var(--peach-text);
+            border: 1px solid rgba(200, 90, 39, 0.12);
+        }
+
+        /* Empty State */
+        .empty-state {
+            margin: 36px 16px;
+            padding: 32px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .empty-state h2 {
+            font-size: 17px;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0 0 18px;
+        }
+
+        .empty-state a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+            padding: 0 20px;
+            border-radius: 12px;
+            background: var(--brand);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Sticky Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 60;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .bottom-bar-inner {
+            max-width: 528px;
+            margin: 0 auto;
+        }
+
+        .bottom-cta {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 14px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .bottom-cta:active {
+            background: var(--brand-dark);
+        }
+
+        .bottom-cta:disabled {
+            background: #B8C7C0;
+            cursor: not-allowed;
+        }
+
+        .bottom-cta svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            background: rgba(24, 33, 29, 0.92);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <a href="index.html" class="nav-icon-btn" aria-label="식단표로 돌아가기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <h1 class="nav-title">통합 장보기</h1>
+            <button type="button" class="nav-icon-btn" id="resetChecksBtn" title="체크 초기화" aria-label="체크 초기화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <div class="segment-wrap">
+            <div class="segmented" role="tablist" aria-label="장보기 기간 선택">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-range="1-7">1주차</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="8-14">2주차</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="15-21">3주차</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="22-30">4주차</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="1-30">전체</button>
+            </div>
+        </div>
+
+        <div class="summary-strip" id="summaryStrip">
+            <label class="select-all-label disabled" id="selectAllLabel">
+                <input type="checkbox" class="ing-checkbox" id="selectAllCheckbox" disabled>
+                <span>전체 선택</span>
+            </label>
+            <span class="summary-count" id="summaryText">필요 재료 0개</span>
+        </div>
+
+        <main id="contentArea"></main>
+    </div>
+
+    <div class="bottom-bar">
+        <div class="bottom-bar-inner">
+            <button type="button" class="bottom-cta" id="openCoupangAllBtn">
+                <span id="bottomCtaText">남은 재료 0개 · 쿠팡에서 장보기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const STORAGE_KEY = 'mealmaster_state_v1';
+        const CHECKED_KEY = 'mealmaster_shopping_checked_v1';
+
+        let activeStartDay = 1;
+        let activeEndDay = 7;
+        let savedState = null;
+        let checkedMap = {};
+        let aggregatedItems = [];
+
+        // Realistic Korean kitchen unit-mapping rules (per-person baseline amount per occurrence)
+        // unitType: exact match or keyword match -> { unit, perPerson, roundStep }
+        const EXACT_UNITS = {
+            '양파': { unit: '개', perPerson: 0.5 },
+            '달걀': { unit: '개', perPerson: 1.5 },
+            '계란': { unit: '개', perPerson: 1.5 },
+            '두부': { unit: '모', perPerson: 0.5 },
+            '순두부': { unit: '봉', perPerson: 0.5 },
+            '연두부': { unit: '모', perPerson: 0.5 },
+            '대파': { unit: '대', perPerson: 0.5 },
+            '쪽파': { unit: '단', perPerson: 0.25 },
+            '실파': { unit: '단', perPerson: 0.25 },
+            '마늘': { unit: 'g', perPerson: 15, step: 10 },
+            '다진마늘': { unit: 'g', perPerson: 15, step: 10 },
+            '생강': { unit: 'g', perPerson: 10, step: 10 },
+            '무': { unit: '개', perPerson: 0.25 },
+            '당근': { unit: '개', perPerson: 0.35 },
+            '감자': { unit: '개', perPerson: 1 },
+            '고구마': { unit: '개', perPerson: 1 },
+            '단호박': { unit: '개', perPerson: 0.25 },
+            '애호박': { unit: '개', perPerson: 0.35 },
+            '주키니': { unit: '개', perPerson: 0.35 },
+            '오이': { unit: '개', perPerson: 0.5 },
+            '가지': { unit: '개', perPerson: 0.5 },
+            '파프리카': { unit: '개', perPerson: 0.5 },
+            '피망': { unit: '개', perPerson: 0.5 },
+            '토마토': { unit: '개', perPerson: 0.5 },
+            '방울토마토': { unit: 'g', perPerson: 80, step: 10 },
+            '아보카도': { unit: '개', perPerson: 0.5 },
+            '양배추': { unit: '통', perPerson: 0.2 },
+            '배추': { unit: '포기', perPerson: 0.2 },
+            '양상추': { unit: '통', perPerson: 0.25 },
+            '로메인': { unit: '봉', perPerson: 0.5 },
+            '청경채': { unit: '봉', perPerson: 0.5 },
+            '브로콜리': { unit: '송이', perPerson: 0.35 },
+            '시금치': { unit: '단', perPerson: 0.35 },
+            '부추': { unit: '단', perPerson: 0.25 },
+            '미나리': { unit: '단', perPerson: 0.25 },
+            '상추': { unit: '봉', perPerson: 0.35 },
+            '깻잎': { unit: '묶음', perPerson: 0.5 },
+            '콩나물': { unit: '봉', perPerson: 0.5 },
+            '숙주': { unit: '봉', perPerson: 0.5 },
+            '아스파라거스': { unit: 'g', perPerson: 80, step: 10 },
+            '고등어': { unit: '마리', perPerson: 0.5 },
+            '갈치': { unit: '마리', perPerson: 0.5 },
+            '조기': { unit: '마리', perPerson: 1 },
+            '꽁치': { unit: '마리', perPerson: 1 },
+            '삼치': { unit: '마리', perPerson: 0.5 },
+            '오징어': { unit: '마리', perPerson: 0.5 },
+            '낙지': { unit: '마리', perPerson: 0.5 },
+            '문어': { unit: 'g', perPerson: 100, step: 50 },
+            '새우': { unit: 'g', perPerson: 80, step: 20 },
+            '연어': { unit: 'g', perPerson: 120, step: 20 },
+            '참치': { unit: '캔', perPerson: 0.5 },
+            '닭가슴살': { unit: 'g', perPerson: 120, step: 50 },
+            '닭안심': { unit: 'g', perPerson: 100, step: 50 },
+            '닭안심살': { unit: 'g', perPerson: 100, step: 50 },
+            '두부면': { unit: '팩', perPerson: 1 },
+            '곤약밥': { unit: '팩', perPerson: 1 },
+            '올리브유': { unit: '병', perPerson: 0.08 },
+            '참기름': { unit: '병', perPerson: 0.05 },
+            '들기름': { unit: '병', perPerson: 0.05 },
+            '간장': { unit: '병', perPerson: 0.05 },
+            '국간장': { unit: '병', perPerson: 0.05 },
+            '굴소스': { unit: '병', perPerson: 0.05 },
+            '된장': { unit: '통', perPerson: 0.08 },
+            '고추장': { unit: '통', perPerson: 0.08 },
+            '들깨가루': { unit: 'g', perPerson: 15, step: 10 },
+            '우유': { unit: 'ml', perPerson: 150, step: 50 },
+            '두유': { unit: '팩', perPerson: 1 }
+        };
+
+        const KEYWORD_UNITS = [
+            { keys: ['돼지고기', '소고기', '한우', '닭고기', '오리고기', '양고기', '삼겹살', '목살', '뒷다리살', '앞다리살', '우둔살', '다짐육', '불고기', '안심', '등심', '부채살', '사태'], unit: 'g', perPerson: 120, step: 50 },
+            { keys: ['버섯', '표고', '느타리', '새송이', '팽이', '양송이'], unit: '팩', perPerson: 0.5 },
+            { keys: ['고등어', '갈치', '삼치', '조기', '고래', '전복', '오징어', '낙지', '쭈꾸미', '닭'], unit: '마리', perPerson: 0.5 },
+            { keys: ['새우', '홍합', '바지락', '굴', '꼬막', '가리비', '연어', '대구', '동태', '명태', '황태'], unit: 'g', perPerson: 90, step: 50 },
+            { keys: ['시금치', '부추', '미나리', '쑥갓', '치커리', '케일', '열무', '얼갈이'], unit: '단', perPerson: 0.3 },
+            { keys: ['쌀가루', '귀리', '오트밀', '현미', '잡곡', '찹쌀', '보리', '렌틸', '퀴노아', '파스타', '밀가루', '통밀'], unit: 'g', perPerson: 60, step: 50 },
+            { keys: ['두부'], unit: '모', perPerson: 0.5 },
+            { keys: ['계란', '달걀'], unit: '개', perPerson: 1.5 },
+            { keys: ['우유', '육수', '채수', '멸치육수', '사골', '주스'], unit: 'ml', perPerson: 200, step: 100 },
+            { keys: ['오일', '기름', '소스', '간장', '식초', '드레싱', '맛술'], unit: '병', perPerson: 0.05 },
+            { keys: ['김치', '깍두기', '나물', '장아찌'], unit: 'g', perPerson: 60, step: 50 },
+            { keys: ['사과', '배', '바나나', '키위', '오렌지', '귤', '레몬', '복숭아', '자두', '감'], unit: '개', perPerson: 0.5 },
+            { keys: ['양파', '감자', '고구마', '당근', '오이', '가지', '애호박', '토마토', '파프리카', '피망'], unit: '개', perPerson: 0.5 },
+            { keys: ['면', '국수', '우동', '라면', '소면', '스파게티'], unit: '인분', perPerson: 1 },
+            { keys: ['김', '어묵', '맛살', '햄', '소시지', '베이컨'], unit: '봉', perPerson: 0.35 }
+        ];
+
+        const SKIP_INGREDIENTS = new Set(['물', '생수', '정수', '얼음']);
+
+        function estimateQuantity(name, occurrences, peopleCount) {
+            const clean = name.trim();
+            let rule = EXACT_UNITS[clean];
+            if (!rule) {
+                for (const kw of KEYWORD_UNITS) {
+                    if (kw.keys.some(k => clean.includes(k))) {
+                        rule = kw;
+                        break;
+                    }
+                }
+            }
+
+            if (!rule) {
+                const qty = Math.max(1, Math.round(occurrences * Math.max(1, peopleCount / 2)));
+                return `${qty}회분`;
+            }
+
+            const raw = rule.perPerson * peopleCount * occurrences;
+            if (rule.unit === 'g' || rule.unit === 'ml') {
+                const step = rule.step || 10;
+                const rounded = Math.max(step, Math.ceil(raw / step) * step);
+                if (rule.unit === 'g' && rounded >= 1000) {
+                    const kg = (rounded / 1000).toFixed(1).replace(/\.0$/, '');
+                    return `${kg}kg`;
+                }
+                if (rule.unit === 'ml' && rounded >= 1000) {
+                    const l = (rounded / 1000).toFixed(1).replace(/\.0$/, '');
+                    return `${l}L`;
+                }
+                return `${rounded}${rule.unit}`;
+            }
+
+            if (rule.unit === '병' || rule.unit === '통') {
+                const count = Math.max(1, Math.ceil(raw));
+                return `${count}${rule.unit}`;
+            }
+
+            const qty = Math.max(1, Math.ceil(raw));
+            return `${qty}${rule.unit}`;
+        }
+
+        function buildCoupangUrl(keyword) {
+            const trace = 'V0-153-' + Math.random().toString(36).substring(2, 15);
+            return `https://link.coupang.com/re/AFFSRP?lptag=AF7838662&pageKey=${encodeURIComponent(keyword)}&traceid=${trace}`;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
+        }
+
+        function loadChecked() {
+            try {
+                const raw = localStorage.getItem(CHECKED_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveChecked() {
+            try {
+                localStorage.setItem(CHECKED_KEY, JSON.stringify(checkedMap));
+            } catch {}
+        }
+
+        function aggregateIngredients() {
+            if (!savedState || !Array.isArray(savedState.plan)) return [];
+            const people = Math.max(1, parseInt(savedState.people, 10) || 2);
+            const counts = new Map();
+
+            savedState.plan
+                .filter(d => d.day >= activeStartDay && d.day <= activeEndDay)
+                .forEach(d => {
+                    (d.meals || []).forEach(m => {
+                        const ings = m.d && Array.isArray(m.d.i) ? m.d.i : [];
+                        ings.forEach(rawName => {
+                            const name = String(rawName || '').trim();
+                            if (!name || SKIP_INGREDIENTS.has(name)) return;
+                            counts.set(name, (counts.get(name) || 0) + 1);
+                        });
+                    });
+                });
+
+            return Array.from(counts.entries())
+                .map(([name, occ]) => ({
+                    name,
+                    occurrences: occ,
+                    qtyLabel: estimateQuantity(name, occ, people)
+                }))
+                .sort((a, b) => b.occurrences - a.occurrences || a.name.localeCompare(b.name, 'ko'));
+        }
+
+        function updateCounts() {
+            const total = aggregatedItems.length;
+            const remaining = aggregatedItems.filter(it => !checkedMap[it.name]).length;
+            document.getElementById('summaryText').textContent = `필요 재료 ${total}개`;
+            document.getElementById('bottomCtaText').textContent = remaining > 0
+                ? `남은 재료 ${remaining}개 · 쿠팡에서 장보기`
+                : '남은 재료가 없어요';
+            document.getElementById('openCoupangAllBtn').disabled = remaining === 0;
+
+            const selectAllCb = document.getElementById('selectAllCheckbox');
+            const selectAllLabel = document.getElementById('selectAllLabel');
+            if (selectAllCb && selectAllLabel) {
+                const checkedCount = total - remaining;
+                selectAllCb.disabled = total === 0;
+                selectAllLabel.classList.toggle('disabled', total === 0);
+                if (total === 0 || checkedCount === 0) {
+                    selectAllCb.checked = false;
+                    selectAllCb.indeterminate = false;
+                } else if (checkedCount === total) {
+                    selectAllCb.checked = true;
+                    selectAllCb.indeterminate = false;
+                } else {
+                    selectAllCb.checked = false;
+                    selectAllCb.indeterminate = true;
+                }
+            }
+        }
+
+        function render() {
+            const content = document.getElementById('contentArea');
+
+            if (!savedState || !Array.isArray(savedState.plan) || savedState.plan.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                const h2 = document.createElement('h2');
+                h2.textContent = '저장된 식단이 아직 없어요';
+                const p = document.createElement('p');
+                p.textContent = '식단표에서 30일 식단을 먼저 편성하면 필요한 재료를 자동으로 모아드릴게요.';
+                const a = document.createElement('a');
+                a.href = 'index.html';
+                a.textContent = '식단표로 이동';
+                empty.append(h2, p, a);
+                content.replaceChildren(empty);
+                aggregatedItems = [];
+                updateCounts();
+                return;
+            }
+
+            aggregatedItems = aggregateIngredients();
+            const list = document.createElement('div');
+            list.className = 'ing-list';
+
+            aggregatedItems.forEach(item => {
+                const isChecked = !!checkedMap[item.name];
+                const row = document.createElement('div');
+                row.className = 'ing-row' + (isChecked ? ' checked' : '');
+
+                const label = document.createElement('label');
+                label.className = 'ing-check-label';
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.className = 'ing-checkbox';
+                cb.checked = isChecked;
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        checkedMap[item.name] = true;
+                    } else {
+                        delete checkedMap[item.name];
+                    }
+                    row.classList.toggle('checked', cb.checked);
+                    saveChecked();
+                    updateCounts();
+                });
+
+                const textWrap = document.createElement('div');
+                textWrap.className = 'ing-text';
+
+                const nameEl = document.createElement('span');
+                nameEl.className = 'ing-name';
+                nameEl.textContent = item.name;
+
+                const qtyEl = document.createElement('span');
+                qtyEl.className = 'ing-qty';
+                qtyEl.textContent = item.qtyLabel;
+
+                textWrap.append(nameEl, qtyEl);
+                label.append(cb, textWrap);
+
+                const actions = document.createElement('div');
+                actions.className = 'ing-actions';
+
+                const cp = document.createElement('a');
+                cp.href = buildCoupangUrl(item.name);
+                cp.target = '_blank';
+                cp.rel = 'noopener noreferrer';
+                cp.className = 'btn-cp';
+                cp.textContent = '쿠팡';
+
+                const pick = document.createElement('a');
+                pick.href = `masterpick.html?q=${encodeURIComponent(item.name)}`;
+                pick.className = 'btn-pick';
+                pick.textContent = '선생픽';
+
+                actions.append(cp, pick);
+                row.append(label, actions);
+                list.appendChild(row);
+            });
+
+            content.replaceChildren(list);
+            updateCounts();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                savedState = raw ? JSON.parse(raw) : null;
+            } catch {
+                savedState = null;
+            }
+            checkedMap = loadChecked();
+
+            document.querySelectorAll('.seg-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parts = (btn.dataset.range || '1-7').split('-').map(n => parseInt(n, 10));
+                    activeStartDay = parts[0] || 1;
+                    activeEndDay = parts[1] || 30;
+                    document.querySelectorAll('.seg-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    render();
+                });
+            });
+
+            document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
+                if (aggregatedItems.length === 0) return;
+                const shouldCheck = e.target.checked;
+                aggregatedItems.forEach(it => {
+                    if (shouldCheck) {
+                        checkedMap[it.name] = true;
+                    } else {
+                        delete checkedMap[it.name];
+                    }
+                });
+                saveChecked();
+                render();
+                showToast(shouldCheck ? '현재 탭 재료를 모두 체크했어요.' : '현재 탭 체크를 모두 해제했어요.');
+            });
+
+            document.getElementById('resetChecksBtn').addEventListener('click', () => {
+                checkedMap = {};
+                saveChecked();
+                render();
+                showToast('장보기 체크를 모두 초기화했어요.');
+            });
+
+            function fallbackCopyText(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                let ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
+            document.getElementById('openCoupangAllBtn').addEventListener('click', async () => {
+                const remaining = aggregatedItems.filter(it => !checkedMap[it.name]);
+                if (remaining.length === 0) return;
+
+                const clipboardText = remaining.map(it => `${it.name} ${it.qtyLabel}`).join('\n');
+                let copied = false;
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(clipboardText);
+                        copied = true;
+                    } catch {
+                        copied = fallbackCopyText(clipboardText);
+                    }
+                } else {
+                    copied = fallbackCopyText(clipboardText);
+                }
+
+                if (copied) {
+                    showToast(`남은 재료 ${remaining.length}개 목록을 복사했어요. 쿠팡에서 장보세요.`);
+                } else {
+                    showToast('목록 복사에 실패했어요. 쿠팡으로 이동할게요.');
+                }
+                window.open(buildCoupangUrl(remaining[0].name), '_blank', 'noopener,noreferrer');
+            });
+
+            render();
+        });
+    </script>
+</body>
+</html>

@@ -694,11 +694,44 @@
             font-size: 11px;
         }
 
-        .ing-chips {
+        .ing-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px 5px;
             margin-top: 6px;
-            font-size: 11.5px;
+        }
+
+        .ing-label {
+            font-size: 11px;
+            font-weight: 600;
             color: var(--text-subtle);
-            line-height: 1.5;
+            margin-right: 1px;
+            white-space: nowrap;
+        }
+
+        .ing-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            min-height: 20px;
+            border-radius: 999px;
+            background: #F4F7F5;
+            border: 1px solid #DDE5DF;
+            color: #4A5F54;
+            font-size: 10.5px;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ing-link:hover,
+        .ing-link:active {
+            background: #E7F2EC;
+            border-color: #B7D4C4;
+            color: #2E7D5B;
         }
 
         /* Sticky Bottom Action Bar */
@@ -6585,8 +6618,20 @@ function renderPlan() {
 
             if (m.d.i && m.d.i.length > 0) {
                 const ingLine = document.createElement('div');
-                ingLine.className = 'ing-chips';
-                ingLine.textContent = '재료: ' + m.d.i.join(' · ');
+                ingLine.className = 'ing-line';
+                const label = document.createElement('span');
+                label.className = 'ing-label';
+                label.textContent = '재료:';
+                ingLine.appendChild(label);
+                m.d.i.forEach((ing) => {
+                    const a = document.createElement('a');
+                    a.className = 'ing-link';
+                    a.href = buildCoupangUrl(ing);
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = ing;
+                    ingLine.appendChild(a);
+                });
                 row.appendChild(ingLine);
             }
 

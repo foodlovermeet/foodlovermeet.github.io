@@ -93,6 +93,50 @@
             flex-shrink: 0;
         }
 
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex-shrink: 0;
+        }
+
+        .yt-title-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+            padding: 0 8px;
+            background: #FFF4F2;
+            border: 1px solid #F4D5D0;
+            border-radius: 999px;
+            color: #C42B23;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .yt-title-btn:hover {
+            background: #FFEAE6;
+            border-color: #ECBCB5;
+        }
+
+        .yt-title-btn:active {
+            transform: scale(0.97);
+            background: #FFE1DC;
+        }
+
+        .yt-title-btn svg {
+            width: 13px;
+            height: 10px;
+            flex-shrink: 0;
+            display: block;
+        }
+
         .header-controls {
             display: flex;
             align-items: center;
@@ -303,75 +347,6 @@
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-        }
-
-        /* YouTube Channel Banner */
-        .yt-banner {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 40px;
-            padding: 8px 12px;
-            margin-bottom: 10px;
-            background: #FFF7F6;
-            border: 1px solid #F4D5D0;
-            border-radius: 14px;
-            text-decoration: none;
-            color: var(--text);
-            box-shadow: 0 1px 4px rgba(230, 33, 23, 0.04);
-            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-        }
-
-        .yt-banner:hover {
-            background: #FFEFED;
-            border-color: #ECBCB5;
-        }
-
-        .yt-banner:active {
-            transform: scale(0.99);
-            background: #FFE8E4;
-        }
-
-        .yt-banner-icon {
-            width: 22px;
-            height: 16px;
-            flex-shrink: 0;
-            display: block;
-        }
-
-        .yt-banner-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text);
-            letter-spacing: -0.2px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .yt-banner-divider {
-            width: 1px;
-            height: 12px;
-            background: #E5C8C3;
-            flex-shrink: 0;
-        }
-
-        .yt-banner-desc {
-            font-size: 12.5px;
-            font-weight: 500;
-            color: var(--text-muted);
-            letter-spacing: -0.2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            min-width: 0;
-            flex: 1;
-        }
-
-        .yt-banner-chevron {
-            width: 15px;
-            height: 15px;
-            color: #9C7A75;
-            flex-shrink: 0;
         }
 
         /* Summary Strip + Chips */
@@ -818,12 +793,15 @@
         @media (max-width: 400px) {
             .top-header { padding-left: 12px; padding-right: 12px; }
             .brand-row { gap: 6px; }
-            .brand-logo { font-size: 17px; gap: 5px; }
-            .brand-logo svg { width: 20px; height: 20px; }
-            .header-controls { gap: 4px; }
+            .brand-left { gap: 4px; }
+            .brand-logo { font-size: 15.5px; gap: 4px; }
+            .brand-logo svg { width: 18px; height: 18px; }
+            .yt-title-btn { height: 22px; padding: 0 6px; gap: 3px; font-size: 10px; }
+            .yt-title-btn svg { width: 11px; height: 8.5px; }
+            .header-controls { gap: 3px; }
             .tier-pill { padding: 2px; gap: 1px; }
-            .tier-btn { font-size: 11px; padding: 5px 6px; }
-            .icon-btn { width: 30px; height: 30px; }
+            .tier-btn { font-size: 10.5px; padding: 4px 5px; }
+            .icon-btn { width: 28px; height: 28px; }
             .icon-btn svg { width: 15px; height: 15px; }
         }
     </style>
@@ -832,13 +810,22 @@
 <div class="app-shell">
     <header class="top-header">
         <div class="brand-row">
-            <div class="brand-logo">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 21c4.5 0 8-3.1 8-7.5H4C4 17.9 7.5 21 12 21z"/>
-                    <path d="M12 12c0-4.2 3.1-7.4 7.2-7.8-.2 4.2-3.2 7.5-7.2 7.8z" opacity="0.92"/>
-                    <path d="M11.6 12C11.3 8.1 8.4 5.2 4.8 4.8c.2 3.9 3.1 7 6.8 7.2z" opacity="0.8"/>
-                </svg>
-                <span>식단선생</span>
+            <div class="brand-left">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 21c4.5 0 8-3.1 8-7.5H4C4 17.9 7.5 21 12 21z"/>
+                        <path d="M12 12c0-4.2 3.1-7.4 7.2-7.8-.2 4.2-3.2 7.5-7.2 7.8z" opacity="0.92"/>
+                        <path d="M11.6 12C11.3 8.1 8.4 5.2 4.8 4.8c.2 3.9 3.1 7 6.8 7.2z" opacity="0.8"/>
+                    </svg>
+                    <span>식단선생</span>
+                </div>
+                <a href="https://www.youtube.com/@AllMasterKor" target="_blank" rel="noopener noreferrer" class="yt-title-btn" aria-label="식단선생 유튜브 채널">
+                    <svg viewBox="0 0 28 20" aria-hidden="true">
+                        <rect width="28" height="20" rx="5.5" fill="#E62117"/>
+                        <path d="M11.2 5.6L18.6 10l-7.4 4.4V5.6z" fill="#FFFFFF"/>
+                    </svg>
+                    <span>유튜브</span>
+                </a>
             </div>
             <div class="header-controls">
                 <div class="tier-pill" role="group" aria-label="식비 옵션">
@@ -908,16 +895,6 @@
     </header>
 
     <section class="meta-section">
-        <a href="https://www.youtube.com/@AllMasterKor" target="_blank" rel="noopener noreferrer" class="yt-banner" aria-label="식단선생 유튜브 채널 - 레시피·꿀팁·식단·여행">
-            <svg class="yt-banner-icon" viewBox="0 0 28 20" aria-hidden="true">
-                <rect width="28" height="20" rx="5.5" fill="#E62117"/>
-                <path d="M11.2 5.6L18.6 10l-7.4 4.4V5.6z" fill="#FFFFFF"/>
-            </svg>
-            <span class="yt-banner-title">식단선생 유튜브</span>
-            <span class="yt-banner-divider" aria-hidden="true"></span>
-            <span class="yt-banner-desc">레시피·꿀팁·식단·여행</span>
-            <svg class="yt-banner-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
         <div class="summary-bar" id="budgetSummary" aria-live="polite">
             <span class="summary-item">2인</span>
         </div>
@@ -944,7 +921,7 @@
 
     <div class="affiliate-note">
         선생픽 구매링크는 애드픽에서 제공하며, 이에 따른 일정액의 수수료를 제공받습니다.<br>
-		쿠팡 구매링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.
+        쿠팡 구매링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.
     </div>
 
     <main id="foodGrid">

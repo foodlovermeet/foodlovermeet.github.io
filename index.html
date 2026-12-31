@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>식단선생 - 월간 식단표</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#2E7D5B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="식단선생">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
     <style>
         :root {
             --brand: #2E7D5B;
@@ -908,6 +914,43 @@
         @media (max-width: 380px) {
             .affiliate-note { font-size: 8.5px; padding: 7px 6px; letter-spacing: -0.35px; }
         }
+
+        /* PWA Install Box inside Settings Drawer */
+        .pwa-install-box {
+            display: none;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--brand-soft);
+            border: 1px solid #B6D7C5;
+        }
+        .pwa-install-btn {
+            width: 100%;
+            height: 38px;
+            border: none;
+            border-radius: 10px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .pwa-install-btn:active {
+            background: var(--brand-dark);
+        }
+        .pwa-ios-note {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1F4E3A;
+            line-height: 1.4;
+            text-align: center;
+            word-break: keep-all;
+        }
     </style>
 </head>
 <body>
@@ -965,6 +1008,10 @@
 
         <!-- Inline Settings Panel (No popup/modal) -->
         <div class="settings-panel hidden" id="settingsPanel">
+            <div id="pwaInstallBox" class="pwa-install-box" style="display: none;">
+                <button type="button" id="pwaInstallBtn" class="pwa-install-btn" style="display: none;">홈 화면에 앱 설치</button>
+                <p id="pwaIosNote" class="pwa-ios-note" style="display: none;">아이폰: 사파리 하단 공유 버튼 → "홈 화면에 추가"</p>
+            </div>
             <div class="settings-grid">
                 <div class="field">
                     <label for="budgetInput">월 예산 (원)</label>
@@ -6873,5 +6920,82 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 </script>
+    <script>
+    (function() {
+        const ua = navigator.userAgent || '';
+        const isWebView = Boolean(window.AndroidApp) || (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        const isIosSafari = /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+
+        // Register Service Worker safely on Web (HTTP/HTTPS) only — never inside Android WebView
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !isWebView) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+            });
+        }
+
+        const box = document.getElementById('pwaInstallBox');
+        const installBtn = document.getElementById('pwaInstallBtn');
+        const iosNote = document.getElementById('pwaIosNote');
+        if (!box || !installBtn || !iosNote) return;
+
+        let deferredPrompt = null;
+
+        function hideAll() {
+            box.style.display = 'none';
+            installBtn.style.display = 'none';
+            iosNote.style.display = 'none';
+        }
+
+        function refreshPwaUi() {
+            const curUa = navigator.userAgent || '';
+            const curStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            const curWebView = Boolean(window.AndroidApp) || (/Android/i.test(curUa) && /;\s*wv\)/i.test(curUa));
+            if (curWebView || curStandalone) {
+                hideAll();
+                return;
+            }
+            if (deferredPrompt) {
+                box.style.display = 'block';
+                installBtn.style.display = 'inline-flex';
+                iosNote.style.display = 'none';
+            } else if (/iPhone|iPad|iPod/i.test(curUa) && /Safari/i.test(curUa) && !/CriOS|FxiOS|EdgiOS/i.test(curUa)) {
+                box.style.display = 'block';
+                installBtn.style.display = 'none';
+                iosNote.style.display = 'block';
+            } else {
+                hideAll();
+            }
+        }
+
+        window.__refreshPwaInstallUI = refreshPwaUi;
+
+        if (!isWebView && !isStandalone && isIosSafari) {
+            refreshPwaUi();
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            refreshPwaUi();
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            const promptEvt = deferredPrompt;
+            deferredPrompt = null;
+            try {
+                await promptEvt.prompt();
+                await promptEvt.userChoice;
+            } catch (e) {}
+            hideAll();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            hideAll();
+        });
+    })();
+    </script>
 </body>
 </html>

@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>식단선생 - 통합 장보기</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#2E7D5B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="식단선생">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
     <style>
         :root {
             --brand: #2E7D5B;
@@ -2636,6 +2642,17 @@
 
             render();
         });
+    </script>
+    <script>
+    (function() {
+        const ua = navigator.userAgent || '';
+        const isWebView = Boolean(window.AndroidApp) || (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !isWebView) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+            });
+        }
+    })();
     </script>
 </body>
 </html>

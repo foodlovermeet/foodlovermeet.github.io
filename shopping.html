@@ -9,16 +9,21 @@
             --brand: #2E7D5B;
             --brand-dark: #236348;
             --brand-soft: #E8F3EE;
+            --brand-tint: #F1F8F4;
             --bg: #F5F7F6;
             --surface: #FFFFFF;
             --text: #18211D;
             --text-muted: #5C6B64;
             --text-subtle: #82918A;
             --border: #E2E8E5;
+            --border-strong: #CBD5D0;
             --peach-bg: #FFF1E8;
             --peach-text: #C85A27;
-            --radius-card: 14px;
+            --sky-bg: #EBF5FE;
+            --sky-text: #1B6FB8;
+            --radius-card: 16px;
             --radius-pill: 999px;
+            --shadow-card: 0 2px 8px rgba(24, 33, 29, 0.04);
         }
 
         * {
@@ -43,8 +48,8 @@
             max-width: 560px;
             margin: 0 auto;
             min-height: 100vh;
-            padding-top: calc(58px + env(safe-area-inset-top, 0px));
-            padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+            padding-top: calc(56px + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
         }
 
         /* Fixed Top Navigation Bar */
@@ -101,29 +106,34 @@
             margin: 0;
         }
 
-        /* Segmented Toggle */
-        .segment-wrap {
-            padding: 14px 16px 12px;
+        /* Controls Header Block */
+        .controls-wrap {
+            padding: 12px 16px 10px;
             background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .segmented {
+        /* 5 Weekly Tabs */
+        .week-segmented {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             background: #EEF1F0;
             border-radius: var(--radius-pill);
-            padding: 4px;
+            padding: 3px;
             gap: 2px;
         }
 
         .seg-btn {
-            height: 38px;
+            height: 34px;
             padding: 0 4px;
             border: none;
             border-radius: var(--radius-pill);
             background: transparent;
             color: var(--text-subtle);
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
@@ -133,34 +143,85 @@
         .seg-btn.active {
             background: var(--surface);
             color: var(--text);
-            box-shadow: 0 2px 6px rgba(24, 33, 29, 0.08);
+            box-shadow: 0 1px 4px rgba(24, 33, 29, 0.09);
         }
 
-        /* Info Summary Strip */
-        .summary-strip {
+        /* 3-way Mode Bar */
+        .mode-segmented {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--brand-soft);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .mode-btn {
+            height: 36px;
+            padding: 0 6px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #3B604F;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+        }
+
+        .mode-btn.active {
+            background: var(--surface);
+            color: var(--brand);
+            font-weight: 800;
+            box-shadow: 0 1px 5px rgba(24, 33, 29, 0.08);
+        }
+
+        /* Soft-green Summary Strip */
+        .mode-summary {
+            margin: 12px 16px 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: var(--brand-soft);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 10px 16px 10px 29px;
-            background: #F4F6F5;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-summary-main {
             font-size: 13px;
+            font-weight: 800;
+            color: #1F4E3A;
+            white-space: nowrap;
+        }
+
+        .mode-summary-sub {
+            font-size: 11.5px;
             font-weight: 600;
-            color: #495751;
+            color: #48705D;
+            white-space: nowrap;
+        }
+
+        /* Select-all bar (Tab 1 only) */
+        .select-all-bar {
+            padding: 4px 16px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .select-all-label {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--text);
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
         .select-all-label.disabled {
@@ -168,39 +229,144 @@
             cursor: not-allowed;
         }
 
-        .summary-count {
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--text-muted);
+        .select-all-hint {
+            font-size: 11.5px;
+            color: var(--text-subtle);
             white-space: nowrap;
         }
 
-        /* Ingredient Rows */
-        .ing-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 12px 16px 16px;
+        /* 2-line Affiliate Disclosure */
+        .affiliate-note {
+            margin: 8px 12px 4px;
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            font-size: 9.5px;
+            color: var(--text-subtle);
+            line-height: 1.45;
+            letter-spacing: -0.3px;
+            word-break: keep-all;
+            text-align: center;
         }
 
-        .ing-row {
+        /* Category / Section Cards */
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 8px 16px 16px;
+        }
+
+        .cat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .cat-header {
+            width: 100%;
+            border: 0;
+            padding: 11px 14px;
+            background: #FAFBFB;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .cat-header:active {
+            background: #F1F5F3;
+        }
+
+        .cat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .cat-header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .cat-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cat-count {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--brand);
+            background: var(--brand-soft);
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cat-chevron {
+            width: 16px;
+            height: 16px;
+            color: var(--muted);
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .cat-card.collapsed .cat-header {
+            border-bottom-color: transparent;
+        }
+
+        .cat-card.collapsed .cat-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .cat-card.collapsed .cat-rows {
+            display: none;
+        }
+
+        .cat-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            padding: 11px 12px;
-            transition: opacity 0.15s, background 0.15s;
+            padding: 11px 14px;
+            border-bottom: 1px solid #F0F4F2;
+            transition: background 0.15s, opacity 0.15s;
         }
 
-        .ing-row.checked {
-            background: #F9FBFA;
-            opacity: 0.65;
+        .item-row:last-child {
+            border-bottom: none;
         }
 
-        .ing-check-label {
+        .item-row.checked {
+            background: #FAFCFB;
+            opacity: 0.62;
+        }
+
+        .item-check-label {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -212,10 +378,10 @@
         .ing-checkbox {
             appearance: none;
             -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 6px;
-            border: 1.8px solid #BFCAC4;
+            border: 1.7px solid #BFCAC4;
             background: var(--surface);
             flex-shrink: 0;
             position: relative;
@@ -231,12 +397,12 @@
         .ing-checkbox:checked::after {
             content: "";
             position: absolute;
-            left: 6px;
-            top: 2px;
-            width: 6px;
-            height: 11px;
+            left: 5.5px;
+            top: 1.8px;
+            width: 5.5px;
+            height: 9.5px;
             border: solid #fff;
-            border-width: 0 2.3px 2.3px 0;
+            border-width: 0 2.2px 2.2px 0;
             transform: rotate(45deg);
         }
 
@@ -249,80 +415,198 @@
             content: "";
             position: absolute;
             left: 4px;
-            top: 8.5px;
-            width: 11px;
-            height: 2.3px;
+            top: 7.5px;
+            width: 9.5px;
+            height: 2.2px;
             border-radius: 2px;
             background: #fff;
         }
 
-        .ing-text {
+        .item-info {
             display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
             min-width: 0;
         }
 
-        .ing-name {
-            font-size: 15px;
+        .item-title-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .item-name {
+            font-size: 14px;
             font-weight: 700;
             color: var(--text);
             word-break: keep-all;
         }
 
-        .ing-row.checked .ing-name {
+        .item-row.checked .item-name {
             text-decoration: line-through;
             color: var(--text-subtle);
         }
 
-        .ing-qty {
-            font-size: 12px;
+        .item-qty {
+            font-size: 11px;
             font-weight: 700;
             color: #46574F;
             background: #EFF3F1;
-            padding: 3px 8px;
+            padding: 2px 7px;
             border-radius: var(--radius-pill);
             white-space: nowrap;
         }
 
-        .ing-actions {
+        .item-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+
+        .replace-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--brand);
+            background: var(--brand-soft);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Action Pills */
+        .item-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
-        .btn-cp, .btn-pick {
+        .pill-cp, .pill-pick, .pill-eats {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 30px;
-            padding: 0 11px;
-            border-radius: 9px;
-            font-size: 12px;
+            height: 28px;
+            padding: 0 10px;
+            border-radius: var(--radius-pill);
+            font-size: 11.5px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
             cursor: pointer;
+            transition: opacity 0.15s, background 0.15s;
         }
 
-        .btn-cp {
-            background: var(--surface);
+        .pill-cp {
+            background: #F4F7F5;
             color: var(--brand);
-            border: 1.4px solid var(--brand);
+            border: 1px solid #C8DDD2;
         }
 
-        .btn-pick {
+        .pill-cp:active {
+            background: var(--brand-soft);
+        }
+
+        .pill-pick {
             background: var(--peach-bg);
             color: var(--peach-text);
-            border: 1px solid rgba(200, 90, 39, 0.12);
+            border: 1px solid rgba(200, 90, 39, 0.18);
+        }
+
+        .pill-eats {
+            background: var(--brand);
+            color: #FFFFFF;
+            border: none;
+            height: 30px;
+            padding: 0 11px;
+        }
+
+        .pill-eats:active {
+            background: var(--brand-dark);
+        }
+
+        .eats-stack {
+            display: flex;
+            flex-direction: column;
+            width: 84px;
+            gap: 6px;
+            flex-shrink: 0;
+            align-self: center;
+        }
+
+        .eats-stack .pill-eats,
+        .eats-stack .pill-baemin {
+            width: 100%;
+            height: 28px;
+            padding: 0;
+            font-size: 11px;
+            line-height: 1;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pill-baemin {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            background: #E6F7F6;
+            color: #0D7A76;
+            border: 1px solid #9ADBD7;
+            transition: opacity 0.15s, background 0.15s;
+        }
+
+        .pill-baemin:active {
+            background: #CEF0EE;
+        }
+
+        /* Convenience Combo Block */
+        .combo-row {
+            padding: 12px 14px;
+            border-bottom: 1px solid #F0F4F2;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .combo-row:last-child {
+            border-bottom: none;
+        }
+
+        .combo-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            word-break: keep-all;
+        }
+
+        .combo-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .tab-footer-note {
+            margin: 2px 16px 12px;
+            font-size: 11.5px;
+            color: var(--text-subtle);
+            text-align: center;
         }
 
         /* Empty State */
         .empty-state {
-            margin: 36px 16px;
-            padding: 32px 20px;
+            margin: 28px 16px;
+            padding: 28px 20px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -330,32 +614,32 @@
         }
 
         .empty-state h2 {
-            font-size: 17px;
+            font-size: 16.5px;
             margin: 0 0 8px;
             color: var(--text);
         }
 
         .empty-state p {
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--text-muted);
-            margin: 0 0 18px;
+            margin: 0 0 16px;
         }
 
         .empty-state a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 42px;
-            padding: 0 20px;
+            height: 40px;
+            padding: 0 18px;
             border-radius: 12px;
             background: var(--brand);
             color: #fff;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
         }
 
-        /* Sticky Bottom Bar */
+        /* Sticky Bottom Bars */
         .bottom-bar {
             position: fixed;
             left: 0;
@@ -369,6 +653,10 @@
             padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
         }
 
+        .bottom-bar.hidden {
+            display: none;
+        }
+
         .bottom-bar-inner {
             max-width: 528px;
             margin: 0 auto;
@@ -376,12 +664,12 @@
 
         .bottom-cta {
             width: 100%;
-            height: 50px;
+            height: 48px;
             border: none;
             border-radius: 14px;
             background: var(--brand);
             color: #FFFFFF;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
@@ -400,30 +688,85 @@
         }
 
         .bottom-cta svg {
-            width: 19px;
-            height: 19px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .mealkit-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .mealkit-summary {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .btn-copy-compact {
+            height: 40px;
+            padding: 0 18px;
+            border: none;
+            border-radius: 12px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-copy-compact:active {
+            background: var(--brand-dark);
+        }
+
+        .btn-copy-compact:disabled {
+            background: #B8C7C0;
+            cursor: not-allowed;
         }
 
         .toast {
             position: fixed;
             left: 50%;
-            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(84px + env(safe-area-inset-bottom, 0px));
             transform: translateX(-50%);
             background: rgba(24, 33, 29, 0.92);
             color: #fff;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
-            padding: 9px 16px;
+            padding: 9px 15px;
             border-radius: var(--radius-pill);
             z-index: 80;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease;
+            max-width: calc(100vw - 32px);
+            text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .toast.show {
             opacity: 1;
+        }
+
+        @media (max-width: 380px) {
+            .controls-wrap { padding-left: 12px; padding-right: 12px; }
+            .mode-summary { margin-left: 12px; margin-right: 12px; padding: 9px 11px; }
+            .mode-summary-main { font-size: 12.5px; }
+            .mode-summary-sub { font-size: 11px; }
+            .select-all-bar { padding-left: 12px; padding-right: 12px; }
+            .affiliate-note { margin-left: 12px; margin-right: 12px; font-size: 8.5px; padding: 7px 6px; letter-spacing: -0.35px; }
+            .cards-stack { padding-left: 12px; padding-right: 12px; }
+            .seg-btn { font-size: 12px; }
+            .mode-btn { font-size: 12px; }
+            .pill-cp, .pill-pick { padding: 0 8px; font-size: 11px; height: 27px; }
+            .item-name { font-size: 13.5px; }
         }
     </style>
 </head>
@@ -441,28 +784,26 @@
     </header>
 
     <div class="app-shell">
-        <div class="segment-wrap">
-            <div class="segmented" role="tablist" aria-label="장보기 기간 선택">
+        <div class="controls-wrap">
+            <div class="week-segmented" role="tablist" aria-label="장보기 기간 선택">
                 <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-range="1-7">1주차</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="8-14">2주차</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="15-21">3주차</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="22-30">4주차</button>
                 <button type="button" class="seg-btn" role="tab" aria-selected="false" data-range="1-30">전체</button>
             </div>
-        </div>
-
-        <div class="summary-strip" id="summaryStrip">
-            <label class="select-all-label disabled" id="selectAllLabel">
-                <input type="checkbox" class="ing-checkbox" id="selectAllCheckbox" disabled>
-                <span>전체 선택</span>
-            </label>
-            <span class="summary-count" id="summaryText">필요 재료 0개</span>
+            <div class="mode-segmented" role="tablist" aria-label="장보기 방식 선택">
+                <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="cook">직접 해먹기</button>
+                <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="mealkit">밀키트·반찬</button>
+                <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="eatout">사먹기·배달</button>
+            </div>
         </div>
 
         <main id="contentArea"></main>
     </div>
 
-    <div class="bottom-bar">
+    <!-- Bottom bar for Tab 1: 직접 해먹기 -->
+    <div class="bottom-bar" id="cookBottomBar">
         <div class="bottom-bar-inner">
             <button type="button" class="bottom-cta" id="openCoupangAllBtn">
                 <span id="bottomCtaText">남은 재료 0개 · 쿠팡에서 장보기</span>
@@ -471,20 +812,33 @@
         </div>
     </div>
 
+    <!-- Bottom bar for Tab 2: 밀키트·반찬 -->
+    <div class="bottom-bar hidden" id="mealkitBottomBar">
+        <div class="bottom-bar-inner mealkit-bottom-row">
+            <span class="mealkit-summary" id="mealkitSummaryText">선택 0개 · 예상 0원</span>
+            <button type="button" class="btn-copy-compact" id="copyMealkitBtn" disabled>목록 복사</button>
+        </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
         const STORAGE_KEY = 'mealmaster_state_v1';
         const CHECKED_KEY = 'mealmaster_shopping_checked_v1';
+        const MEALKIT_CHECKED_KEY = 'mealmaster_shopping_mealkit_checked_v1';
+        const COLLAPSED_KEY = 'mealmaster_shopping_collapsed_v1';
 
         let activeStartDay = 1;
         let activeEndDay = 7;
+        let activeMode = 'cook'; // 'cook' | 'mealkit' | 'eatout'
         let savedState = null;
         let checkedMap = {};
+        let mealkitCheckedMap = {};
         let aggregatedItems = [];
+        let activeMealkitItems = [];
+        let collapsedMap = {};
 
-        // Realistic Korean kitchen unit-mapping rules (per-person baseline amount per occurrence)
-        // unitType: exact match or keyword match -> { unit, perPerson, roundStep }
+        // Preserve existing kitchen unit-mapping rules from shopping.html
         const EXACT_UNITS = {
             '양파': { unit: '개', perPerson: 0.5 },
             '달걀': { unit: '개', perPerson: 1.5 },
@@ -558,7 +912,7 @@
         const KEYWORD_UNITS = [
             { keys: ['돼지고기', '소고기', '한우', '닭고기', '오리고기', '양고기', '삼겹살', '목살', '뒷다리살', '앞다리살', '우둔살', '다짐육', '불고기', '안심', '등심', '부채살', '사태'], unit: 'g', perPerson: 120, step: 50 },
             { keys: ['버섯', '표고', '느타리', '새송이', '팽이', '양송이'], unit: '팩', perPerson: 0.5 },
-            { keys: ['고등어', '갈치', '삼치', '조기', '고래', '전복', '오징어', '낙지', '쭈꾸미', '닭'], unit: '마리', perPerson: 0.5 },
+            { keys: ['고등어', '갈치', '삼치', '조기', '전복', '오징어', '낙지', '쭈꾸미', '닭'], unit: '마리', perPerson: 0.5 },
             { keys: ['새우', '홍합', '바지락', '굴', '꼬막', '가리비', '연어', '대구', '동태', '명태', '황태'], unit: 'g', perPerson: 90, step: 50 },
             { keys: ['시금치', '부추', '미나리', '쑥갓', '치커리', '케일', '열무', '얼갈이'], unit: '단', perPerson: 0.3 },
             { keys: ['쌀가루', '귀리', '오트밀', '현미', '잡곡', '찹쌀', '보리', '렌틸', '퀴노아', '파스타', '밀가루', '통밀'], unit: 'g', perPerson: 60, step: 50 },
@@ -575,6 +929,15 @@
 
         const SKIP_INGREDIENTS = new Set(['물', '생수', '정수', '얼음']);
 
+        const PROTEIN_KEYWORDS = ['소고기', '돼지고기', '닭', '한우', '오리', '양고기', '삼겹', '목살', '우둔', '앞다리', '뒷다리', '안심', '등심', '부채살', '다짐육', '불고기', '갈비', '사태', '계란', '달걀', '두부', '순두부', '연두부', '유부', '고등어', '갈치', '조기', '삼치', '연어', '참치', '꽁치', '대구', '동태', '명태', '황태', '오징어', '낙지', '쭈꾸미', '문어', '새우', '바지락', '홍합', '전복', '꼬막', '가리비', '굴', '어묵', '햄', '소시지', '베이컨', '치즈', '요거트', '그릭'];
+        const PRODUCE_KEYWORDS = ['양파', '대파', '쪽파', '실파', '마늘', '생강', '무', '당근', '감자', '고구마', '단호박', '애호박', '주키니', '호박', '오이', '가지', '파프리카', '피망', '토마토', '방울토마토', '아보카도', '양배추', '배추', '양상추', '로메인', '청경채', '브로콜리', '시금치', '부추', '미나리', '상추', '깻잎', '콩나물', '숙주', '아스파라거스', '버섯', '표고', '느타리', '새송이', '팽이', '양송이', '쑥갓', '치커리', '케일', '열무', '얼갈이', '샐러드', '채소', '야채', '나물', '사과', '배', '바나나', '키위', '오렌지', '귤', '레몬', '블루베리', '딸기', '복숭아', '자두', '고추', '청양고추', '할라피뇨'];
+
+        function classifyCategory(name) {
+            if (PROTEIN_KEYWORDS.some(k => name.includes(k))) return '정육·단백질';
+            if (PRODUCE_KEYWORDS.some(k => name.includes(k))) return '채소·신선';
+            return '기타·양념';
+        }
+
         function estimateQuantity(name, occurrences, peopleCount) {
             const clean = name.trim();
             let rule = EXACT_UNITS[clean];
@@ -586,34 +949,19 @@
                     }
                 }
             }
-
             if (!rule) {
                 const qty = Math.max(1, Math.round(occurrences * Math.max(1, peopleCount / 2)));
                 return `${qty}회분`;
             }
-
             const raw = rule.perPerson * peopleCount * occurrences;
             if (rule.unit === 'g' || rule.unit === 'ml') {
                 const step = rule.step || 10;
                 const rounded = Math.max(step, Math.ceil(raw / step) * step);
-                if (rule.unit === 'g' && rounded >= 1000) {
-                    const kg = (rounded / 1000).toFixed(1).replace(/\.0$/, '');
-                    return `${kg}kg`;
-                }
-                if (rule.unit === 'ml' && rounded >= 1000) {
-                    const l = (rounded / 1000).toFixed(1).replace(/\.0$/, '');
-                    return `${l}L`;
-                }
+                if (rule.unit === 'g' && rounded >= 1000) return `${(rounded / 1000).toFixed(1).replace(/\.0$/, '')}kg`;
+                if (rule.unit === 'ml' && rounded >= 1000) return `${(rounded / 1000).toFixed(1).replace(/\.0$/, '')}L`;
                 return `${rounded}${rule.unit}`;
             }
-
-            if (rule.unit === '병' || rule.unit === '통') {
-                const count = Math.max(1, Math.ceil(raw));
-                return `${count}${rule.unit}`;
-            }
-
-            const qty = Math.max(1, Math.ceil(raw));
-            return `${qty}${rule.unit}`;
+            return `${Math.max(1, Math.ceil(raw))}${rule.unit}`;
         }
 
         function buildCoupangUrl(keyword) {
@@ -626,59 +974,144 @@
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(showToast._timer);
-            showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
+            showToast._timer = setTimeout(() => el.classList.remove('show'), 2100);
         }
 
-        function loadChecked() {
+        function fallbackCopyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            let ok = false;
             try {
-                const raw = localStorage.getItem(CHECKED_KEY);
+                ok = document.execCommand('copy');
+            } catch {
+                ok = false;
+            }
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        async function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {
+                    return fallbackCopyText(text);
+                }
+            }
+            return fallbackCopyText(text);
+        }
+
+        function rangeKey() {
+            return `${activeStartDay}-${activeEndDay}`;
+        }
+
+        function loadJson(key) {
+            try {
+                const raw = localStorage.getItem(key);
                 return raw ? JSON.parse(raw) : {};
             } catch {
                 return {};
             }
         }
 
-        function saveChecked() {
+        function saveJson(key, data) {
             try {
-                localStorage.setItem(CHECKED_KEY, JSON.stringify(checkedMap));
+                localStorage.setItem(key, JSON.stringify(data));
             } catch {}
         }
 
-        function aggregateIngredients() {
-            if (!savedState || !Array.isArray(savedState.plan)) return [];
-            const people = Math.max(1, parseInt(savedState.people, 10) || 2);
-            const counts = new Map();
+        function getWeekCheckedMap() {
+            const rk = rangeKey();
+            if (!checkedMap[rk] || typeof checkedMap[rk] !== 'object') {
+                checkedMap[rk] = {};
+            }
+            return checkedMap[rk];
+        }
 
-            savedState.plan
-                .filter(d => d.day >= activeStartDay && d.day <= activeEndDay)
-                .forEach(d => {
-                    (d.meals || []).forEach(m => {
-                        const ings = m.d && Array.isArray(m.d.i) ? m.d.i : [];
-                        ings.forEach(rawName => {
-                            const name = String(rawName || '').trim();
-                            if (!name || SKIP_INGREDIENTS.has(name)) return;
-                            counts.set(name, (counts.get(name) || 0) + 1);
-                        });
+        function getWeekDays() {
+            if (!savedState || !Array.isArray(savedState.plan)) return [];
+            return savedState.plan.filter(d => d.day >= activeStartDay && d.day <= activeEndDay);
+        }
+
+        function createAffiliateNote() {
+            const note = document.createElement('div');
+            note.className = 'affiliate-note';
+            note.innerHTML = '선생픽 구매링크는 애드픽에서 제공하며, 이에 따른 일정액의 수수료를 제공받습니다.<br>쿠팡 구매링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.';
+            return note;
+        }
+
+        function createEmptyState() {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            const h2 = document.createElement('h2');
+            h2.textContent = '저장된 식단이 아직 없어요';
+            const p = document.createElement('p');
+            p.textContent = '식단표에서 30일 식단을 먼저 편성하면 필요한 재료와 대체 메뉴를 자동으로 모아드릴게요.';
+            const a = document.createElement('a');
+            a.href = 'index.html';
+            a.textContent = '식단표로 이동';
+            empty.append(h2, p, a);
+            return empty;
+        }
+
+        function createSummaryStrip(mainText, subText) {
+            const strip = document.createElement('div');
+            strip.className = 'mode-summary';
+            const main = document.createElement('span');
+            main.className = 'mode-summary-main';
+            main.textContent = mainText;
+            const sub = document.createElement('span');
+            sub.className = 'mode-summary-sub';
+            sub.textContent = subText;
+            strip.append(main, sub);
+            return strip;
+        }
+
+        // ---------- TAB 1: 직접 해먹기 ----------
+        function aggregateIngredients() {
+            const people = Math.max(1, parseInt(savedState && savedState.people, 10) || 2);
+            const counts = new Map();
+            getWeekDays().forEach(d => {
+                (d.meals || []).forEach(m => {
+                    const ings = m.d && Array.isArray(m.d.i) ? m.d.i : [];
+                    ings.forEach(rawName => {
+                        const name = String(rawName || '').trim();
+                        if (!name || SKIP_INGREDIENTS.has(name)) return;
+                        counts.set(name, (counts.get(name) || 0) + 1);
                     });
                 });
-
+            });
             return Array.from(counts.entries())
                 .map(([name, occ]) => ({
                     name,
                     occurrences: occ,
+                    category: classifyCategory(name),
                     qtyLabel: estimateQuantity(name, occ, people)
                 }))
                 .sort((a, b) => b.occurrences - a.occurrences || a.name.localeCompare(b.name, 'ko'));
         }
 
-        function updateCounts() {
+        function updateCookCounts() {
+            const weekMap = getWeekCheckedMap();
             const total = aggregatedItems.length;
-            const remaining = aggregatedItems.filter(it => !checkedMap[it.name]).length;
-            document.getElementById('summaryText').textContent = `필요 재료 ${total}개`;
-            document.getElementById('bottomCtaText').textContent = remaining > 0
-                ? `남은 재료 ${remaining}개 · 쿠팡에서 장보기`
-                : '남은 재료가 없어요';
-            document.getElementById('openCoupangAllBtn').disabled = remaining === 0;
+            const remaining = aggregatedItems.filter(it => !weekMap[it.name]).length;
+            const ctaText = document.getElementById('bottomCtaText');
+            const ctaBtn = document.getElementById('openCoupangAllBtn');
+            if (ctaText && ctaBtn) {
+                ctaText.textContent = remaining > 0
+                    ? `남은 재료 ${remaining}개 · 쿠팡에서 장보기`
+                    : '남은 재료가 없어요';
+                ctaBtn.disabled = remaining === 0;
+            }
+            const summaryMain = document.getElementById('cookSummaryMain');
+            if (summaryMain) summaryMain.textContent = `이번 주 재료 ${total}개`;
 
             const selectAllCb = document.getElementById('selectAllCheckbox');
             const selectAllLabel = document.getElementById('selectAllLabel');
@@ -699,89 +1132,1325 @@
             }
         }
 
-        function render() {
-            const content = document.getElementById('contentArea');
+        function createAccordionCard({ key, title, badge, rowsEl }) {
+            const isCollapsed = !!collapsedMap[key];
+            const card = document.createElement('section');
+            card.className = 'cat-card' + (isCollapsed ? ' collapsed' : '');
+            card.dataset.accKey = key;
 
-            if (!savedState || !Array.isArray(savedState.plan) || savedState.plan.length === 0) {
-                const empty = document.createElement('div');
-                empty.className = 'empty-state';
-                const h2 = document.createElement('h2');
-                h2.textContent = '저장된 식단이 아직 없어요';
-                const p = document.createElement('p');
-                p.textContent = '식단표에서 30일 식단을 먼저 편성하면 필요한 재료를 자동으로 모아드릴게요.';
-                const a = document.createElement('a');
-                a.href = 'index.html';
-                a.textContent = '식단표로 이동';
-                empty.append(h2, p, a);
-                content.replaceChildren(empty);
-                aggregatedItems = [];
-                updateCounts();
+            const header = document.createElement('button');
+            header.type = 'button';
+            header.className = 'cat-header';
+            header.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+
+            const left = document.createElement('span');
+            left.className = 'cat-header-left';
+            const titleEl = document.createElement('span');
+            titleEl.className = 'cat-title';
+            titleEl.textContent = title;
+            left.appendChild(titleEl);
+
+            const right = document.createElement('span');
+            right.className = 'cat-header-right';
+            if (badge) {
+                const badgeEl = document.createElement('span');
+                badgeEl.className = 'cat-count';
+                badgeEl.textContent = badge;
+                right.appendChild(badgeEl);
+            }
+            const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            chev.setAttribute('class', 'cat-chevron');
+            chev.setAttribute('viewBox', '0 0 20 20');
+            chev.setAttribute('fill', 'none');
+            chev.setAttribute('aria-hidden', 'true');
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M5 7.5L10 12.5L15 7.5');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            chev.appendChild(path);
+            right.appendChild(chev);
+
+            header.append(left, right);
+            header.addEventListener('click', () => {
+                const nextCollapsed = !card.classList.contains('collapsed');
+                card.classList.toggle('collapsed', nextCollapsed);
+                header.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+                if (nextCollapsed) collapsedMap[key] = true;
+                else delete collapsedMap[key];
+                saveJson(COLLAPSED_KEY, collapsedMap);
+            });
+
+            rowsEl.classList.add('cat-rows');
+            card.append(header, rowsEl);
+            return card;
+        }
+
+        function renderCookTab(content) {
+            aggregatedItems = aggregateIngredients();
+            const weekMap = getWeekCheckedMap();
+            const frag = document.createDocumentFragment();
+
+            const strip = createSummaryStrip(`이번 주 재료 ${aggregatedItems.length}개`, '집에 있는 재료는 체크해서 빼세요');
+            strip.firstChild.id = 'cookSummaryMain';
+            frag.appendChild(strip);
+
+            const selectBar = document.createElement('div');
+            selectBar.className = 'select-all-bar';
+            const saLabel = document.createElement('label');
+            saLabel.className = 'select-all-label';
+            saLabel.id = 'selectAllLabel';
+            const saCb = document.createElement('input');
+            saCb.type = 'checkbox';
+            saCb.className = 'ing-checkbox';
+            saCb.id = 'selectAllCheckbox';
+            saCb.addEventListener('change', (e) => {
+                if (aggregatedItems.length === 0) return;
+                const shouldCheck = e.target.checked;
+                const wm = getWeekCheckedMap();
+                aggregatedItems.forEach(it => {
+                    if (shouldCheck) wm[it.name] = true;
+                    else delete wm[it.name];
+                });
+                saveJson(CHECKED_KEY, checkedMap);
+                render();
+                showToast(shouldCheck ? '현재 기간 재료를 모두 체크했어요.' : '현재 기간 체크를 모두 해제했어요.');
+            });
+            const saTxt = document.createElement('span');
+            saTxt.textContent = '전체 선택';
+            saLabel.append(saCb, saTxt);
+            const saHint = document.createElement('span');
+            saHint.className = 'select-all-hint';
+            saHint.textContent = `남은 재료만 복사`;
+            selectBar.append(saLabel, saHint);
+            frag.appendChild(selectBar);
+
+            frag.appendChild(createAffiliateNote());
+
+            const order = ['채소·신선', '정육·단백질', '기타·양념'];
+            const grouped = { '채소·신선': [], '정육·단백질': [], '기타·양념': [] };
+            aggregatedItems.forEach(it => grouped[it.category].push(it));
+
+            const stack = document.createElement('div');
+            stack.className = 'cards-stack';
+
+            order.forEach(catName => {
+                const items = grouped[catName];
+                if (items.length === 0) return;
+                const rows = document.createElement('div');
+                rows.className = 'cat-rows';
+
+                items.forEach(item => {
+                    const isChecked = !!weekMap[item.name];
+                    const row = document.createElement('div');
+                    row.className = 'item-row' + (isChecked ? ' checked' : '');
+
+                    const label = document.createElement('label');
+                    label.className = 'item-check-label';
+
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.className = 'ing-checkbox';
+                    cb.checked = isChecked;
+                    cb.addEventListener('change', () => {
+                        const wm = getWeekCheckedMap();
+                        if (cb.checked) wm[item.name] = true;
+                        else delete wm[item.name];
+                        row.classList.toggle('checked', cb.checked);
+                        saveJson(CHECKED_KEY, checkedMap);
+                        updateCookCounts();
+                    });
+
+                    const info = document.createElement('div');
+                    info.className = 'item-info';
+                    const titleLine = document.createElement('div');
+                    titleLine.className = 'item-title-line';
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'item-name';
+                    nameEl.textContent = item.name;
+                    const qtyEl = document.createElement('span');
+                    qtyEl.className = 'item-qty';
+                    qtyEl.textContent = item.qtyLabel;
+                    titleLine.append(nameEl, qtyEl);
+                    info.appendChild(titleLine);
+                    label.append(cb, info);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'item-actions';
+                    const cp = document.createElement('a');
+                    cp.href = buildCoupangUrl(item.name);
+                    cp.target = '_blank';
+                    cp.rel = 'noopener noreferrer';
+                    cp.className = 'pill-cp';
+                    cp.textContent = '쿠팡';
+                    const pick = document.createElement('a');
+                    pick.href = `masterpick.html?q=${encodeURIComponent(item.name)}`;
+                    pick.target = '_blank';
+                    pick.rel = 'noopener noreferrer';
+                    pick.className = 'pill-pick';
+                    pick.textContent = '선생픽';
+                    actions.append(cp, pick);
+
+                    row.append(label, actions);
+                    rows.appendChild(row);
+                });
+
+                stack.appendChild(createAccordionCard({
+                    key: `cook_${catName}`,
+                    title: catName,
+                    badge: `${items.length}개`,
+                    rowsEl: rows
+                }));
+            });
+
+            frag.appendChild(stack);
+            content.replaceChildren(frag);
+            updateCookCounts();
+        }
+
+        // ---------- DIET PROFILES (ALL 16 cuisineOpt values from index.html) ----------
+        const DIET_PROFILES = {
+            all: {
+                label: '전체',
+                mealkits: [
+                    { id: 'all-mk1', name: '채소 가득 소고기 샤브 밀키트', price: 14900, keywords: ['샤브', '버섯', '배추', '청경채', '소고기'] },
+                    { id: 'all-mk2', name: '소고기 된장찌개 밀키트', price: 11900, keywords: ['된장', '찌개', '소고기', '우거지', '국'] },
+                    { id: 'all-mk3', name: '해물 순두부찌개 밀키트', price: 10900, keywords: ['순두부', '해물', '오징어', '새우', '바지락'] },
+                    { id: 'all-mk4', name: '한우 버섯 불고기 밀키트', price: 15900, keywords: ['불고기', '소고기', '버섯', '양파', '간장'] }
+                ],
+                banchan: [
+                    { id: 'all-bc1', name: '3종 제철 나물 반찬 세트', price: 9800, keywords: ['나물', '시금치', '콩나물', '무'] },
+                    { id: 'all-bc2', name: '소고기 미역국 간편팩 (2팩)', price: 8500, keywords: ['미역', '국', '소고기', '황태'] },
+                    { id: 'all-bc3', name: '순살 고등어구이 간편팩', price: 10500, keywords: ['고등어', '조기', '삼치', '생선'] },
+                    { id: 'all-bc4', name: '두부조림·연근조림 밑반찬 세트', price: 9900, keywords: ['두부', '조림', '연근', '반찬'] }
+                ],
+                eatout: [
+                    { menu: '맑은 순두부·콩나물국밥', kcal: '약 480kcal · 국물은 반만', keys: ['국밥', '해장국', '찌개', '탕', '국'] },
+                    { menu: '현미 비빔밥·포케 보울', kcal: '약 520kcal · 소스 따로', keys: ['비빔밥', '덮밥', '볶음밥', '주먹밥'] },
+                    { menu: '생선구이 정식 (밥 반공기)', kcal: '약 540kcal · 고단백·균형식', keys: ['고등어', '조기', '삼치', '생선', '연어'] },
+                    { menu: '수육·보쌈 정식 (쌈채소 많이)', kcal: '약 580kcal · 단백질 보충', keys: ['불고기', '돼지', '소고기', '닭', '볶음'] }
+                ],
+                convenience: [
+                    { title: '삶은 계란 + 두부면 샐러드 + 무가당 요거트', meta: '약 420kcal · 단백질 약 28g · 편의점 간편식' },
+                    { title: '닭가슴살 바 + 현미 컵밥 + 컵미소국', meta: '약 480kcal · 단백질 약 30g · 3분 완성' },
+                    { title: '그릭 요거트 + 견과류 1봉 + 바나나 1개', meta: '약 360kcal · 가벼운 한 끼 대체' }
+                ]
+            },
+            korean: {
+                label: '한식',
+                mealkits: [
+                    { id: 'kr-mk1', name: '우거지 소고기 된장찌개 밀키트', price: 11900, keywords: ['된장', '우거지', '소고기', '찌개'] },
+                    { id: 'kr-mk2', name: '버섯 소고기 불고기 밀키트', price: 15900, keywords: ['불고기', '버섯', '소고기', '간장'] },
+                    { id: 'kr-mk3', name: '해물 순두부찌개 밀키트', price: 10900, keywords: ['순두부', '해물', '바지락', '찌개'] },
+                    { id: 'kr-mk4', name: '청국장 두부 전골 밀키트', price: 12500, keywords: ['청국장', '두부', '전골', '국'] }
+                ],
+                banchan: [
+                    { id: 'kr-bc1', name: '3종 제철 나물 집밥 반찬 세트', price: 9800, keywords: ['나물', '시금치', '콩나물', '고사리'] },
+                    { id: 'kr-bc2', name: '소고기 미역국·북엇국 간편팩', price: 8900, keywords: ['미역', '북어', '황태', '국'] },
+                    { id: 'kr-bc3', name: '순살 고등어·삼치구이 간편팩', price: 10900, keywords: ['고등어', '삼치', '조기', '생선'] },
+                    { id: 'kr-bc4', name: '멸치볶음·장조림 밑반찬 세트', price: 11200, keywords: ['멸치', '장조림', '계란', '달걀'] }
+                ],
+                eatout: [
+                    { menu: '콩나물국밥·황태해장국', kcal: '약 460kcal · 든든한 한식 국물', keys: ['국밥', '해장국', '국', '탕'] },
+                    { menu: '고등어·삼치 생선구이 정식', kcal: '약 540kcal · 집밥 느낌 한상', keys: ['고등어', '삼치', '조기', '생선'] },
+                    { menu: '보리밥 나물 비빔밥 정식', kcal: '약 510kcal · 고추장 반만', keys: ['비빔밥', '나물', '두부', '밥'] },
+                    { menu: '된장찌개·제육 정식 (쌈채소)', kcal: '약 610kcal · 밥은 반~2/3공기', keys: ['찌개', '된장', '불고기', '제육'] }
+                ],
+                convenience: [
+                    { title: '현미 컵밥 + 소고기 미역국 + 반숙란 2알', meta: '약 490kcal · 편의점 집밥 조합' },
+                    { title: '참치 삼각김밥 + 컵콩나물국 + 김치 소포장', meta: '약 450kcal · 간편 한식 한 끼' },
+                    { title: '두부 김치 샐러드 + 보리차 + 삶은 계란', meta: '약 380kcal · 가볍고 담백한 구성' }
+                ]
+            },
+            diet: {
+                label: '다이어트',
+                mealkits: [
+                    { id: 'dt-mk1', name: '닭가슴살 채소 포케 밀키트', price: 11500, keywords: ['닭가슴살', '샐러드', '포케', '채소'] },
+                    { id: 'dt-mk2', name: '두부면 오리엔탈 샐러드 키트', price: 8900, keywords: ['두부', '두부면', '면', '샐러드'] },
+                    { id: 'dt-mk3', name: '채소 가득 소고기 샤브 키트', price: 14500, keywords: ['샤브', '버섯', '배추', '소고기'] },
+                    { id: 'dt-mk4', name: '연어 스테이크 샐러드 키트', price: 13900, keywords: ['연어', '샐러드', '아보카도'] }
+                ],
+                banchan: [
+                    { id: 'dt-bc1', name: '수비드 닭가슴살·구운 계란 팩', price: 9900, keywords: ['닭가슴살', '계란', '달걀', '단백질'] },
+                    { id: 'dt-bc2', name: '저칼로리 곤약잡곡밥 (6팩)', price: 11900, keywords: ['곤약', '현미', '밥'] },
+                    { id: 'dt-bc3', name: '저염 데친 나물·버섯 반찬 세트', price: 9500, keywords: ['나물', '버섯', '시금치', '브로콜리'] },
+                    { id: 'dt-bc4', name: '연두부·방울토마토 샐러드 팩', price: 8500, keywords: ['두부', '토마토', '샐러드'] }
+                ],
+                eatout: [
+                    { menu: '닭가슴살·연어 포케 샐러드', kcal: '약 430kcal · 드레싱 반만', keys: ['샐러드', '포케', '닭', '연어'] },
+                    { menu: '서브웨이 로스트치킨 샐러드', kcal: '약 340kcal · 올리브유+후추', keys: ['샌드위치', '빵', '닭가슴살', '토마토'] },
+                    { menu: '훈제오리·수육 채소 쌈', kcal: '약 510kcal · 밥 없이 쌈 위주', keys: ['오리', '수육', '불고기', '고기'] },
+                    { menu: '쌀국수·샤브 맑은 국물 (면 적게)', kcal: '약 440kcal · 국물 남기기', keys: ['국', '찌개', '샤브', '면'] }
+                ],
+                convenience: [
+                    { title: '삶은 계란 2알 + 닭가슴살 샐러드 + 제로음료', meta: '약 360kcal · 단백질 약 30g · 편의점 간편식' },
+                    { title: '두부면 샐러드 + 무가당 그릭요거트', meta: '약 340kcal · 가벼운 저녁 대체' },
+                    { title: '닭가슴살 바 + 방울토마토 + 아메리카노', meta: '약 290kcal · 초간편 다이어트 조합' }
+                ]
+            },
+            fattyliver: {
+                label: '지방간치료',
+                mealkits: [
+                    { id: 'fl-mk1', name: '담백 채소·버섯 샤브 밀키트', price: 14500, keywords: ['샤브', '버섯', '채소', '배추', '청경채'] },
+                    { id: 'fl-mk2', name: '순살 대구·명태 맑은탕 키트', price: 13200, keywords: ['대구', '명태', '황태', '생선', '국'] },
+                    { id: 'fl-mk3', name: '두부·브로콜리 찜 샐러드 키트', price: 9900, keywords: ['두부', '브로콜리', '샐러드', '나물'] },
+                    { id: 'fl-mk4', name: '연어·아보카도 포케 키트', price: 13900, keywords: ['연어', '아보카도', '포케'] }
+                ],
+                banchan: [
+                    { id: 'fl-bc1', name: '저염 3종 데친 나물 반찬 세트', price: 9800, keywords: ['나물', '시금치', '콩나물', '미역'] },
+                    { id: 'fl-bc2', name: '순살 고등어·삼치 저염 구이팩', price: 10500, keywords: ['고등어', '삼치', '생선', '조기'] },
+                    { id: 'fl-bc3', name: '맑은 황태국·콩나물국 간편팩', price: 8500, keywords: ['황태', '콩나물', '국', '미역'] },
+                    { id: 'fl-bc4', name: '담백 연두부·버섯볶음 세트', price: 9200, keywords: ['두부', '버섯', '연두부'] }
+                ],
+                eatout: [
+                    { menu: '연어 포케 보울 (소스 따로)', kcal: '약 450kcal · 오메가3·저당', keys: ['연어', '샐러드', '포케', '아보카도'] },
+                    { menu: '맑은 채소·소고기 샤브샤브', kcal: '약 480kcal · 국물·죽 최소화', keys: ['샤브', '국', '찌개', '버섯'] },
+                    { menu: '생선구이 정식 (밥 반공기)', kcal: '약 520kcal · 저지방 고단백', keys: ['고등어', '삼치', '조기', '생선'] },
+                    { menu: '두부·나물 보리밥 정식', kcal: '약 460kcal · 식이섬유 풍부', keys: ['두부', '나물', '비빔밥', '미역'] }
+                ],
+                convenience: [
+                    { title: '삶은 계란 + 연두부 + 무가당 두유', meta: '약 340kcal · 간 부담 적은 담백 조합' },
+                    { title: '닭가슴살 팩 + 컵샐러드 + 보리차', meta: '약 320kcal · 저지방·저당 한 끼' },
+                    { title: '그릭요거트(무가당) + 견과류 소포장', meta: '약 280kcal · 야식·간편 대체' }
+                ]
+            },
+            'sugar-free': {
+                label: '저당',
+                mealkits: [
+                    { id: 'sf-mk1', name: '저당 두부면 오리엔탈 키트', price: 9500, keywords: ['두부면', '두부', '면', '샐러드'] },
+                    { id: 'sf-mk2', name: '곤약밥 닭가슴살 볶음 키트', price: 11200, keywords: ['곤약', '닭가슴살', '볶음'] },
+                    { id: 'sf-mk3', name: '저당 양념 소고기 버섯 불고기 키트', price: 15500, keywords: ['불고기', '소고기', '버섯'] },
+                    { id: 'sf-mk4', name: '연어 스테이크 채소 그릴 키트', price: 13900, keywords: ['연어', '채소', '샐러드'] }
+                ],
+                banchan: [
+                    { id: 'sf-bc1', name: '무가당 두부조림·멸치볶음 세트', price: 9900, keywords: ['두부', '멸치', '조림', '반찬'] },
+                    { id: 'sf-bc2', name: '저당 닭가슴살 스테이크 팩', price: 10900, keywords: ['닭가슴살', '스테이크', '단백질'] },
+                    { id: 'sf-bc3', name: '제철 나물·브로콜리 무침 세트', price: 9500, keywords: ['나물', '브로콜리', '시금치'] },
+                    { id: 'sf-bc4', name: '순살 생선구이·계란말이 팩', price: 10500, keywords: ['생선', '고등어', '계란', '달걀'] }
+                ],
+                eatout: [
+                    { menu: '닭가슴살 샐러드 (드레싱 따로)', kcal: '약 380kcal · 당류 최소화', keys: ['샐러드', '닭', '샌드위치'] },
+                    { menu: '육회·회덮밥 (밥 빼고/반만)', kcal: '약 460kcal · 혈당 스파이크↓', keys: ['회', '연어', '육회', '비빔밥'] },
+                    { menu: '불고기·제육 쌈 (양념 적게)', kcal: '약 510kcal · 쌈채소 위주', keys: ['불고기', '제육', '소고기', '돼지'] },
+                    { menu: '순두부찌개 (밥 반공기)', kcal: '약 470kcal · 단백질·포만감↑', keys: ['순두부', '찌개', '국', '두부'] }
+                ],
+                convenience: [
+                    { title: '무가당 그릭요거트 + 견과류 1봉 + 닭가슴살바', meta: '약 370kcal · 저당·고단백 조합' },
+                    { title: '삶은 계란 2알 + 스트링치즈 + 블랙커피', meta: '약 280kcal · 당류 2g 이하' },
+                    { title: '두부면 샐러드 + 참치캔(기름 빼고)', meta: '약 350kcal · 포만감 좋은 저당 식사' }
+                ]
+            },
+            'low-fat': {
+                label: '저지방',
+                mealkits: [
+                    { id: 'lf-mk1', name: '흰살생선·채소 맑은찜 키트', price: 13200, keywords: ['대구', '생선', '채소', '찜'] },
+                    { id: 'lf-mk2', name: '닭안심 채소 샤브 밀키트', price: 12900, keywords: ['닭안심', '닭가슴살', '샤브', '채소'] },
+                    { id: 'lf-mk3', name: '연두부·버섯 맑은 전골 키트', price: 10900, keywords: ['두부', '버섯', '전골', '국'] },
+                    { id: 'lf-mk4', name: '두부면 채소 비빔 키트', price: 9200, keywords: ['두부면', '채소', '비빔'] }
+                ],
+                banchan: [
+                    { id: 'lf-bc1', name: '저지방 닭가슴살·나물 반찬 세트', price: 9900, keywords: ['닭가슴살', '나물', '반찬'] },
+                    { id: 'lf-bc2', name: '맑은 콩나물·황태국 간편팩', price: 8500, keywords: ['콩나물', '황태', '국'] },
+                    { id: 'lf-bc3', name: '기름 뺀 참치·두부조림 세트', price: 9600, keywords: ['참치', '두부', '조림'] },
+                    { id: 'lf-bc4', name: '3종 제철 나물 무침 팩', price: 9500, keywords: ['나물', '시금치', '무'] }
+                ],
+                eatout: [
+                    { menu: '맑은 콩나물·황태 해장국', kcal: '약 410kcal · 저지방 담백식', keys: ['국', '해장국', '황태', '콩나물'] },
+                    { menu: '닭가슴살 샐러드·오리엔탈 볼', kcal: '약 390kcal · 포화지방 최소화', keys: ['샐러드', '닭', '샌드위치'] },
+                    { menu: '생선구이 정식 (기름기 덜어내기)', kcal: '약 500kcal · 흰살생선 위주', keys: ['생선', '대구', '조기', '고등어'] },
+                    { menu: '보리밥 나물 비빔밥 (참기름 적게)', kcal: '약 470kcal · 콜레스테롤 관리', keys: ['비빔밥', '나물', '두부'] }
+                ],
+                convenience: [
+                    { title: '삶은 계란(흰자 위주) + 저지방 우유 + 바나나', meta: '약 320kcal · 부담 적은 저지방 조합' },
+                    { title: '닭가슴살 팩 + 방울토마토 + 현미 컵밥', meta: '약 430kcal · 깔끔한 한 끼' },
+                    { title: '연두부 + 무가당 두유 + 컵샐러드', meta: '약 290kcal · 편의점 간편식' }
+                ]
+            },
+            'anti-inflammatory': {
+                label: '항염케어',
+                mealkits: [
+                    { id: 'ai-mk1', name: '연어·아보카도 올리브 샐러드 키트', price: 14500, keywords: ['연어', '아보카도', '올리브', '샐러드'] },
+                    { id: 'ai-mk2', name: '강황·버섯 채소 샤브 키트', price: 13900, keywords: ['버섯', '샤브', '채소', '양배추'] },
+                    { id: 'ai-mk3', name: '두부·브로콜리 찜 밀키트', price: 10500, keywords: ['두부', '브로콜리', '채소'] },
+                    { id: 'ai-mk4', name: '오트밀·채소 닭가슴살 리조또 키트', price: 11900, keywords: ['오트밀', '귀리', '닭가슴살'] }
+                ],
+                banchan: [
+                    { id: 'ai-bc1', name: '저염 3종 들기름 나물 세트', price: 9900, keywords: ['나물', '들기름', '시금치'] },
+                    { id: 'ai-bc2', name: '순살 연어·고등어 구이팩', price: 11900, keywords: ['연어', '고등어', '생선'] },
+                    { id: 'ai-bc3', name: '저염 미역·표고버섯국 간편팩', price: 8900, keywords: ['미역', '버섯', '국'] },
+                    { id: 'ai-bc4', name: '견과류·연근·우엉 조림 세트', price: 10500, keywords: ['견과', '연근', '우엉', '조림'] }
+                ],
+                eatout: [
+                    { menu: '연어·아보카도 포케 보울', kcal: '약 460kcal · 오메가3 항염식', keys: ['연어', '아보카도', '샐러드', '포케'] },
+                    { menu: '생선구이 정식 (미역국 함께)', kcal: '약 520kcal · 가공육 없는 식사', keys: ['고등어', '삼치', '생선', '미역'] },
+                    { menu: '채소 가득 샤브샤브 (맑은 육수)', kcal: '약 480kcal · 항산화 채소 풍부', keys: ['샤브', '버섯', '국', '채소'] },
+                    { menu: '현미 비빔밥·나물 정식', kcal: '약 490kcal · 정제탄수화물↓', keys: ['비빔밥', '나물', '현미', '두부'] }
+                ],
+                convenience: [
+                    { title: '무가당 그릭요거트 + 블루베리 + 호두', meta: '약 340kcal · 항산화·항염 간식/식사' },
+                    { title: '삶은 계란 + 연두부 + 무가당 두유', meta: '약 330kcal · 첨가물 최소화' },
+                    { title: '방울토마토 + 닭가슴살 팩 + 올리브 샐러드', meta: '약 360kcal · 깔끔한 항염 구성' }
+                ]
+            },
+            'hypertension-care': {
+                label: '고혈압케어',
+                mealkits: [
+                    { id: 'ht-mk1', name: '저염 채소·버섯 샤브 밀키트', price: 14200, keywords: ['샤브', '버섯', '채소', '저염'] },
+                    { id: 'ht-mk2', name: '담백 두부·애호박 맑은탕 키트', price: 10500, keywords: ['두부', '애호박', '국', '탕'] },
+                    { id: 'ht-mk3', name: '연어·시금치 샐러드 밀키트', price: 13900, keywords: ['연어', '시금치', '샐러드'] },
+                    { id: 'ht-mk4', name: '닭가슴살 귀리 채소 리조또 키트', price: 11800, keywords: ['닭가슴살', '귀리', '채소'] }
+                ],
+                banchan: [
+                    { id: 'ht-bc1', name: '저염 3종 나물·채소 무침 세트', price: 9800, keywords: ['나물', '시금치', '콩나물'] },
+                    { id: 'ht-bc2', name: '저염 백김치·무나물 세트', price: 9200, keywords: ['백김치', '김치', '무'] },
+                    { id: 'ht-bc3', name: '무염·저염 순살 고등어구이팩', price: 10500, keywords: ['고등어', '삼치', '생선'] },
+                    { id: 'ht-bc4', name: '싱겁게 끓인 미역·황태국 팩', price: 8900, keywords: ['미역', '황태', '국'] }
+                ],
+                eatout: [
+                    { menu: '연어·채소 포케 (간장소스 따로)', kcal: '약 450kcal · 나트륨 조절', keys: ['연어', '샐러드', '포케'] },
+                    { menu: '맑은 순두부·콩나물국 (건더기 위주)', kcal: '약 430kcal · 국물 2/3 남기기', keys: ['국', '찌개', '순두부', '콩나물'] },
+                    { menu: '보리밥 나물 정식 (양념장 반만)', kcal: '약 490kcal · 칼륨 풍부 DASH식', keys: ['비빔밥', '나물', '보리', '두부'] },
+                    { menu: '생선구이 정식 (간장 없이)', kcal: '약 520kcal · 담백한 단백질', keys: ['고등어', '삼치', '생선'] }
+                ],
+                convenience: [
+                    { title: '무염 견과류 + 바나나 + 저지방 우유', meta: '약 350kcal · 칼륨↑ 나트륨↓ DASH 조합' },
+                    { title: '삶은 계란 + 컵샐러드 + 무가당 요거트', meta: '약 330kcal · 나트륨 부담 적은 한 끼' },
+                    { title: '고구마 + 무가당 두유 + 방울토마토', meta: '약 370kcal · 혈압 관리 간편식' }
+                ]
+            },
+            muscle_gain: {
+                label: '벌크업',
+                mealkits: [
+                    { id: 'mg-mk1', name: '고단백 소고기 스테이크 밀키트', price: 16900, keywords: ['소고기', '스테이크', '부채살', '등심'] },
+                    { id: 'mg-mk2', name: '닭가슴살·계란 볶음밥 밀키트', price: 11900, keywords: ['닭가슴살', '볶음밥', '계란', '달걀'] },
+                    { id: 'mg-mk3', name: '돼지 안심·버섯 불고기 키트', price: 13900, keywords: ['돼지', '안심', '불고기', '버섯'] },
+                    { id: 'mg-mk4', name: '연어·현미 단백질 볼 키트', price: 14900, keywords: ['연어', '현미', '단백질'] }
+                ],
+                banchan: [
+                    { id: 'mg-bc1', name: '닭가슴살 소시지·스테이크 팩', price: 11900, keywords: ['닭가슴살', '단백질', '고기'] },
+                    { id: 'mg-bc2', name: '소고기 장조림·반숙란 세트', price: 12500, keywords: ['장조림', '소고기', '계란', '달걀'] },
+                    { id: 'mg-bc3', name: '순살 고등어·삼치구이 팩', price: 10900, keywords: ['고등어', '삼치', '생선'] },
+                    { id: 'mg-bc4', name: '두부조림·멸치볶음 세트', price: 9900, keywords: ['두부', '멸치', '조림'] }
+                ],
+                eatout: [
+                    { menu: '소고기·닭다리살 포케 (밥 추가)', kcal: '약 680kcal · 단백질 약 45g', keys: ['소고기', '닭', '포케', '샐러드'] },
+                    { menu: '수육·보쌈 정식 (단백질 위주)', kcal: '약 720kcal · 든든한 근성장 식사', keys: ['돼지', '수육', '불고기', '고기'] },
+                    { menu: '생선구이·제육 더블 정식', kcal: '약 760kcal · 탄단지 균형', keys: ['생선', '고등어', '제육'] },
+                    { menu: '닭가슴살 파스타·리조또', kcal: '약 650kcal · 운동 후 회복식', keys: ['파스타', '리조또', '면', '닭'] }
+                ],
+                convenience: [
+                    { title: '닭가슴살 2팩 + 현미 컵밥 + 반숙란 2알', meta: '약 610kcal · 단백질 약 50g · 득근 조합' },
+                    { title: '프로틴 음료 + 참치캔 + 바나나 1개', meta: '약 480kcal · 단백질 약 38g · 운동 직후' },
+                    { title: '그릭요거트 + 닭가슴살바 + 견과류 1봉', meta: '약 490kcal · 단백질 약 32g' }
+                ]
+            },
+            western: {
+                label: '양식',
+                mealkits: [
+                    { id: 'ws-mk1', name: '연어 스테이크·가니쉬 밀키트', price: 14900, keywords: ['연어', '스테이크', '양식', '샐러드'] },
+                    { id: 'ws-mk2', name: '토마토 새우 파스타 밀키트', price: 12900, keywords: ['파스타', '토마토', '새우', '스파게티'] },
+                    { id: 'ws-mk3', name: '닭가슴살 크림 리조또 키트', price: 11900, keywords: ['리조또', '닭가슴살', '크림'] },
+                    { id: 'ws-mk4', name: '소고기 큐브 스테이크 샐러드 키트', price: 15900, keywords: ['소고기', '스테이크', '샐러드'] }
+                ],
+                banchan: [
+                    { id: 'ws-bc1', name: '수비드 닭가슴살·그릴 채소 팩', price: 10500, keywords: ['닭가슴살', '채소', '그릴'] },
+                    { id: 'ws-bc2', name: '리코타 치즈·방울토마토 샐러드 팩', price: 9500, keywords: ['치즈', '토마토', '샐러드'] },
+                    { id: 'ws-bc3', name: '양송이·브로콜리 스프 간편팩', price: 8500, keywords: ['스프', '버섯', '브로콜리'] },
+                    { id: 'ws-bc4', name: '올리브·훈제연어 슬라이스 팩', price: 11900, keywords: ['연어', '올리브'] }
+                ],
+                eatout: [
+                    { menu: '연어·새우 포케 샐러드', kcal: '약 460kcal · 가벼운 양식 대체', keys: ['연어', '새우', '샐러드', '포케'] },
+                    { menu: '토마토 해산물 파스타', kcal: '약 590kcal · 크림 대신 토마토', keys: ['파스타', '리조또', '면'] },
+                    { menu: '로스트치킨 샌드위치·수프', kcal: '약 520kcal · 브런치 느낌', keys: ['샌드위치', '빵', '닭', '스프'] },
+                    { menu: '큐브 스테이크 샐러드 볼', kcal: '약 540kcal · 고단백 양식', keys: ['소고기', '스테이크'] }
+                ],
+                convenience: [
+                    { title: '에그마요 샌드위치 + 양송이 컵스프 + 토마토', meta: '약 470kcal · 간편 브런치' },
+                    { title: '닭가슴살 샐러드 + 스트링치즈 + 아메리카노', meta: '약 360kcal · 편의점 간편식' },
+                    { title: '그릭요거트 + 견과류 + 통밀 크래커', meta: '약 340kcal · 가벼운 양식 대체' }
+                ]
+            },
+            chinese: {
+                label: '중식',
+                mealkits: [
+                    { id: 'cn-mk1', name: '마파두부 덮밥 밀키트', price: 10900, keywords: ['마파두부', '두부', '덮밥'] },
+                    { id: 'cn-mk2', name: '해물 짬뽕탕·청경채 볶음 키트', price: 12900, keywords: ['짬뽕', '해물', '청경채', '오징어'] },
+                    { id: 'cn-mk3', name: '소고기 고추잡채 밀키트', price: 14900, keywords: ['고추잡채', '소고기', '피망', '파프리카'] },
+                    { id: 'cn-mk4', name: '버섯 유산슬 밀키트', price: 13900, keywords: ['유산슬', '버섯', '해물'] }
+                ],
+                banchan: [
+                    { id: 'cn-bc1', name: '마파두부 간편팩 (2팩)', price: 8900, keywords: ['마파두부', '두부'] },
+                    { id: 'cn-bc2', name: '오이무침·청경채 볶음 반찬 팩', price: 8500, keywords: ['오이', '청경채', '나물'] },
+                    { id: 'cn-bc3', name: '계란볶음밥 간편팩', price: 7900, keywords: ['볶음밥', '계란', '달걀'] },
+                    { id: 'cn-bc4', name: '맑은 계란국·완자탕 팩', price: 9200, keywords: ['계란', '국', '탕'] }
+                ],
+                eatout: [
+                    { menu: '마파두부밥 (밥 적게)', kcal: '약 540kcal · 두부로 포만감', keys: ['마파두부', '두부', '덮밥'] },
+                    { menu: '고추잡채·버섯덮밥', kcal: '약 560kcal · 튀김 없는 중식', keys: ['잡채', '버섯', '소고기'] },
+                    { menu: '백짬뽕·우동 (면 반만)', kcal: '약 520kcal · 해물 건더기 위주', keys: ['짬뽕', '면', '해물', '오징어'] },
+                    { menu: '유산슬·해물 볶음', kcal: '약 490kcal · 고단백 채소 풍부', keys: ['유산슬', '볶음'] }
+                ],
+                convenience: [
+                    { title: '계란볶음밥 + 컵계란국 + 닭가슴살 바', meta: '약 510kcal · 간편 중식 스타일' },
+                    { title: '마파두부 컵밥 + 오이 스틱 + 보리차', meta: '약 440kcal · 편의점 간편식' },
+                    { title: '반숙란 2알 + 매콤 닭가슴살 + 채소 샐러드', meta: '약 380kcal · 가벼운 매콤 대체' }
+                ]
+            },
+            asian: {
+                label: '동남아',
+                mealkits: [
+                    { id: 'as-mk1', name: '소고기 쌀국수 밀키트', price: 11900, keywords: ['쌀국수', '소고기', '국수', '숙주'] },
+                    { id: 'as-mk2', name: '월남쌈 라이스페이퍼 세트', price: 13900, keywords: ['월남쌈', '채소', '파프리카', '오이'] },
+                    { id: 'as-mk3', name: '새우 팟타이 밀키트', price: 12900, keywords: ['팟타이', '새우', '숙주', '면'] },
+                    { id: 'as-mk4', name: '닭고기 그린커리 밀키트', price: 11500, keywords: ['커리', '카레', '닭'] }
+                ],
+                banchan: [
+                    { id: 'as-bc1', name: '숙주나물·오이피클 간편팩', price: 8200, keywords: ['숙주', '오이', '피클'] },
+                    { id: 'as-bc2', name: '수비드 닭안심·새우 살 팩', price: 10900, keywords: ['닭', '새우'] },
+                    { id: 'as-bc3', name: '맑은 쌀국수 육수 간편팩', price: 7900, keywords: ['쌀국수', '육수', '국'] },
+                    { id: 'as-bc4', name: '동남아 샐러드·고수 토핑 팩', price: 8800, keywords: ['샐러드', '고수', '채소'] }
+                ],
+                eatout: [
+                    { menu: '양지 소고기 쌀국수 (면 적게)', kcal: '약 470kcal · 숙주 많이', keys: ['쌀국수', '소고기', '국', '숙주'] },
+                    { menu: '월남쌈 세트 (땅콩소스 반만)', kcal: '약 440kcal · 신선 채소 가득', keys: ['월남쌈', '채소', '오이'] },
+                    { menu: '분짜·베트남 샐러드 볼', kcal: '약 510kcal · 새콤달콤 깔끔식', keys: ['분짜', '샐러드', '돼지'] },
+                    { menu: '새우 팟타이 (밥 없이 단품)', kcal: '약 580kcal · 숙주·라임 추가', keys: ['팟타이', '새우', '면'] }
+                ],
+                convenience: [
+                    { title: '컵쌀국수 + 삶은 계란 + 숙주/샐러드', meta: '약 360kcal · 가벼운 동남아 조합' },
+                    { title: '닭가슴살 팩 + 방울토마토 + 제로 아이스티', meta: '약 310kcal · 상큼·간편 한 끼' },
+                    { title: '새우·게맛살 샐러드 + 현미 컵밥', meta: '약 440kcal · 편의점 간편식' }
+                ]
+            },
+            easy: {
+                label: '초간단',
+                mealkits: [
+                    { id: 'ez-mk1', name: '3분 컵순두부·계란 밀키트', price: 7900, keywords: ['순두부', '계란', '달걀', '국'] },
+                    { id: 'ez-mk2', name: '바로 먹는 닭가슴살 샐러드 키트', price: 8900, keywords: ['닭가슴살', '샐러드'] },
+                    { id: 'ez-mk3', name: '두부면 오리엔탈 무침 키트', price: 8900, keywords: ['두부면', '두부', '면'] },
+                    { id: 'ez-mk4', name: '간편 소고기 미역국·밥 세트', price: 9500, keywords: ['미역', '국', '소고기', '밥'] }
+                ],
+                banchan: [
+                    { id: 'ez-bc1', name: '반숙란·닭가슴살 바 세트', price: 9500, keywords: ['계란', '달걀', '닭가슴살'] },
+                    { id: 'ez-bc2', name: '소포장 나물·김치 3종 세트', price: 9200, keywords: ['나물', '김치'] },
+                    { id: 'ez-bc3', name: '순살 고등어 전자레인지 팩', price: 9900, keywords: ['고등어', '생선'] },
+                    { id: 'ez-bc4', name: '즉석 된장국·콩나물국 블록', price: 7900, keywords: ['된장', '콩나물', '국'] }
+                ],
+                eatout: [
+                    { menu: '포케 샐러드 볼 (소스 따로)', kcal: '약 430kcal · 주문·식사 초간편', keys: ['샐러드', '포케'] },
+                    { menu: '콩나물국밥·맑은 국밥', kcal: '약 460kcal · 가장 빠른 한식', keys: ['국', '국밥', '해장국'] },
+                    { menu: '샌드위치·에그롤 세트', kcal: '약 420kcal · 손쉽게 먹는 한 끼', keys: ['샌드위치', '빵', '계란'] },
+                    { menu: '생선구이 도시락', kcal: '약 530kcal · 반찬 설거지 0개', keys: ['생선', '도시락', '밥'] }
+                ],
+                convenience: [
+                    { title: '삶은 계란 + 두부면 샐러드 + 무가당 요거트', meta: '약 420kcal · 조리 0분 · 편의점 간편식' },
+                    { title: '현미 컵밥 + 닭가슴살 + 컵미소국', meta: '약 480kcal · 전자레인지 2분' },
+                    { title: '바나나 + 그릭요거트 + 견과류 1봉', meta: '약 340kcal · 출근길 1분 완성' }
+                ]
+            },
+            baby_1: {
+                label: '이유식 6~8m',
+                mealkits: [
+                    { id: 'b1-mk1', name: '무농약 한우 미음·죽 이유식 키트', price: 12900, keywords: ['소고기', '한우', '미음', '죽'] },
+                    { id: 'b1-mk2', name: '유기농 애호박·단호박 퓨레 큐브', price: 9900, keywords: ['애호박', '단호박', '호박'] },
+                    { id: 'b1-mk3', name: '브로콜리·쌀가루 초기 이유식 팩', price: 9500, keywords: ['브로콜리', '쌀가루', '쌀'] },
+                    { id: 'b1-mk4', name: '배·사과 무첨가 과일 퓨레', price: 8900, keywords: ['배', '사과'] }
+                ],
+                banchan: [
+                    { id: 'b1-bc1', name: '이유식용 한우 안심 다짐육 큐브', price: 13900, keywords: ['한우', '소고기', '안심'] },
+                    { id: 'b1-bc2', name: '무염 채소 육수 큐브 (당근·무)', price: 7900, keywords: ['육수', '당근', '무'] },
+                    { id: 'b1-bc3', name: '유기농 쌀가루·오트밀 분말', price: 8500, keywords: ['쌀가루', '오트밀'] },
+                    { id: 'b1-bc4', name: '냉동 퓨레 보관용 소분 큐브', price: 8900, keywords: ['큐브', '채소'] }
+                ],
+                eatout: [
+                    { menu: '무염 야채죽·소고기죽 (아기용 덜어두기)', kcal: '보호자용 · 아기는 별도 이유식 권장', keys: ['죽', '미음', '소고기'] },
+                    { menu: '부드러운 계란찜·맑은 국 정식', kcal: '보호자용 · 간 없이 먹을 수 있는 메뉴', keys: ['계란', '국', '두부'] },
+                    { menu: '맑은 샤브샤브 (무염 채소)', kcal: '보호자용 · 육수 전 채소 활용', keys: ['샤브', '채소', '버섯'] }
+                ],
+                convenience: [
+                    { title: '실온 아기 이유식 파우치 (초기 쌀·채소) + 무가당 배즙', meta: '외출 시 간편 대체 · 성분표 무첨가 확인' },
+                    { title: '보호자용: 삶은 계란 + 두부 샐러드 + 아메리카노', meta: '약 350kcal · 육아 중 초간편 한 끼' },
+                    { title: '보호자용: 현미 컵밥 + 맑은 미역국', meta: '약 420kcal · 설거지 최소화' }
+                ]
+            },
+            baby_2: {
+                label: '이유식 9~11m',
+                mealkits: [
+                    { id: 'b2-mk1', name: '한우·브로콜리 무른밥 중기 이유식 팩', price: 13500, keywords: ['한우', '브로콜리', '소고기', '밥'] },
+                    { id: 'b2-mk2', name: '닭안심·애호박 진밥 키트', price: 12500, keywords: ['닭', '애호박', '진밥'] },
+                    { id: 'b2-mk3', name: '연두부·대구살 중기 이유식 팩', price: 13900, keywords: ['두부', '대구', '생선'] },
+                    { id: 'b2-mk4', name: '고구마·사과 핑거푸드 키트', price: 9500, keywords: ['고구마', '사과'] }
+                ],
+                banchan: [
+                    { id: 'b2-bc1', name: '무염 한우·닭안심 다짐육 팩', price: 13500, keywords: ['한우', '닭', '소고기'] },
+                    { id: 'b2-bc2', name: '무염 해물·채소 육수 큐브', price: 8200, keywords: ['육수', '채소'] },
+                    { id: 'b2-bc3', name: '아기용 무염 연두부·치즈 팩', price: 8900, keywords: ['두부', '치즈'] },
+                    { id: 'b2-bc4', name: '유기농 채소 토핑 3종 큐브', price: 9200, keywords: ['채소', '당근', '시금치'] }
+                ],
+                eatout: [
+                    { menu: '무염 소고기·전복죽 (아기용 별도)', kcal: '외출 시 부드러운 죽류 대체', keys: ['죽', '소고기', '전복'] },
+                    { menu: '담백한 생선구이 정식 (간 안 된 살)', kcal: '보호자·아기 함께 나누기 좋은 메뉴', keys: ['생선', '대구', '고등어'] },
+                    { menu: '맑은 콩나물·두부국 정식', kcal: '보호자용 · 자극 적은 구성', keys: ['국', '두부', '콩나물'] }
+                ],
+                convenience: [
+                    { title: '실온 중기 이유식 파우치 + 아기 과일 퓨레', meta: '외출 시 간편 대체 · 무염·무가당 확인' },
+                    { title: '보호자용: 닭가슴살 샐러드 + 현미 컵밥', meta: '약 430kcal · 육아 중 빠른 식사' },
+                    { title: '보호자용: 그릭요거트 + 삶은 계란 + 바나나', meta: '약 360kcal · 편의점 간편식' }
+                ]
+            },
+            baby_3: {
+                label: '이유식 12m+',
+                mealkits: [
+                    { id: 'b3-mk1', name: '유아용 소고기 야채 볶음밥 키트', price: 12900, keywords: ['소고기', '볶음밥', '야채'] },
+                    { id: 'b3-mk2', name: '저염 순살 대구·연어구이 키트', price: 13900, keywords: ['대구', '연어', '생선'] },
+                    { id: 'b3-mk3', name: '아기용 닭안심 미역국·밥 세트', price: 11900, keywords: ['닭', '미역', '국'] },
+                    { id: 'b3-mk4', name: '저염 소고기 주먹밥·두부볼 키트', price: 11500, keywords: ['주먹밥', '두부', '소고기'] }
+                ],
+                banchan: [
+                    { id: 'b3-bc1', name: '저염 유아 반찬 3종 (멸치·계란·두부)', price: 10900, keywords: ['멸치', '계란', '두부'] },
+                    { id: 'b3-bc2', name: '무항생제 순살 고등어·삼치 팩', price: 10900, keywords: ['고등어', '삼치', '생선'] },
+                    { id: 'b3-bc3', name: '아기용 맑은 소고기 무국 팩', price: 9200, keywords: ['무국', '소고기', '국'] },
+                    { id: 'b3-bc4', name: '저염 유아 김·나물 세트', price: 8900, keywords: ['김', '나물'] }
+                ],
+                eatout: [
+                    { menu: '순살 생선구이 정식 (저염 살 위주)', kcal: '아기·부모 함께 먹기 좋은 구성', keys: ['생선', '고등어', '삼치'] },
+                    { menu: '맑은 소고기 곰탕·미역국', kcal: '간 조절 가능한 부드러운 국물', keys: ['국', '곰탕', '미역', '소고기'] },
+                    { menu: '순한 야채 계란 볶음밥', kcal: '12개월+ 외식 무난 메뉴', keys: ['볶음밥', '계란', '야채'] }
+                ],
+                convenience: [
+                    { title: '실온 유아 덮밥 소스 + 햇반 + 아기 김', meta: '외출 시 초간편 한 끼 · 저염 확인' },
+                    { title: '삶은 계란 + 바나나 + 무가당 요거트', meta: '아기·보호자 공용 간편 간식' },
+                    { title: '보호자용: 닭가슴살 바 + 현미 컵밥 + 컵미소국', meta: '약 480kcal · 편의점 간편식' }
+                ]
+            }
+        };
+
+        // Additional 9 unique combos per diet (3 existing + 9 extra = 12 total: 3/week on 1주차~4주차, 12 on 전체)
+        const EXTRA_CONVENIENCE = {
+            all: [
+                { title: '닭가슴살 큐브 + 컵밥 + 컵미소국', meta: '약 480kcal · 편의점 간편식' },
+                { title: '참치마요 삼각김밥 + 삶은 계란 + 두유', meta: '약 460kcal · 편의점 간편식' },
+                { title: '훈제 계란 2알 + 단호박 샐러드 + 아메리카노', meta: '약 370kcal · 편의점 간편식' },
+                { title: '곤약밥 도시락 + 닭가슴살 바 + 보리차', meta: '약 410kcal · 편의점 간편식' },
+                { title: '그릭요거트 + 바나나 + 견과류 소포장', meta: '약 360kcal · 편의점 간편식' },
+                { title: '유부초밥 + 어묵 컵국 + 반숙란', meta: '약 490kcal · 편의점 간편식' },
+                { title: '통밀 샌드위치 + 토마토 주스 + 치즈스틱', meta: '약 430kcal · 편의점 간편식' },
+                { title: '연두부 + 김자반 + 현미 햇반', meta: '약 380kcal · 편의점 간편식' },
+                { title: '두부유부초밥 + 컵샐러드 + 제로음료', meta: '약 350kcal · 편의점 간편식' }
+            ],
+            korean: [
+                { title: '불고기 삼각김밥 + 컵된장국 + 반숙란', meta: '약 470kcal · 편의점 간편식' },
+                { title: '전주비빔 삼각김밥 + 두부 샐러드 + 보리차', meta: '약 450kcal · 편의점 간편식' },
+                { title: '황태국 컵밥 + 계란말이 + 김치 소포장', meta: '약 460kcal · 편의점 간편식' },
+                { title: '소고기 죽 + 훈제란 2알 + 동치미', meta: '약 420kcal · 편의점 간편식' },
+                { title: '제육 컵밥 + 컵계란국 + 방울토마토', meta: '약 520kcal · 편의점 간편식' },
+                { title: '곤드레 햇반 + 연두부 + 맛김', meta: '약 390kcal · 편의점 간편식' },
+                { title: '미역국 컵밥 + 닭가슴살 소시지 + 헛개차', meta: '약 440kcal · 편의점 간편식' },
+                { title: '참치김치 볶음밥 + 반숙란 + 옥수수수염차', meta: '약 510kcal · 편의점 간편식' },
+                { title: '북어국 컵밥 + 구운란 + 무가당 두유', meta: '약 410kcal · 편의점 간편식' }
+            ],
+            diet: [
+                { title: '두부면 샐러드 + 훈제란 + 아메리카노', meta: '약 310kcal · 편의점 간편식' },
+                { title: '곤약젤리 + 닭가슴살 바 + 방울토마토', meta: '약 260kcal · 편의점 간편식' },
+                { title: '그릭요거트(무가당) + 블루베리 + 아몬드', meta: '약 290kcal · 편의점 간편식' },
+                { title: '리코타 치즈 샐러드 + 삶은 계란 + 제로사이다', meta: '약 340kcal · 편의점 간편식' },
+                { title: '현미주먹밥 1개 + 닭가슴살 팩 + 보리차', meta: '약 370kcal · 편의점 간편식' },
+                { title: '연두부 + 오이 스틱 + 무가당 두유', meta: '약 240kcal · 편의점 간편식' },
+                { title: '단백질 셰이크 + 반숙란 2알 + 컵샐러드', meta: '약 330kcal · 편의점 간편식' },
+                { title: '크래미 샐러드 + 곤약밥 + 녹차', meta: '약 320kcal · 편의점 간편식' },
+                { title: '에그 샐러드 + 저지방 우유 + 사과 조각', meta: '약 350kcal · 편의점 간편식' }
+            ],
+            fattyliver: [
+                { title: '연두부 + 김자반 + 현미밥 반 공기', meta: '약 330kcal · 편의점 간편식' },
+                { title: '훈제란 2알 + 컵샐러드 + 무가당 녹차', meta: '약 280kcal · 편의점 간편식' },
+                { title: '닭가슴살 큐브 + 브로콜리 팩 + 보리차', meta: '약 310kcal · 편의점 간편식' },
+                { title: '두부면 샐러드 + 삶은 계란 + 헛개차', meta: '약 320kcal · 편의점 간편식' },
+                { title: '오트밀 + 무가당 두유 + 호두 소포장', meta: '약 360kcal · 편의점 간편식' },
+                { title: '황태국 컵밥(건더기 위주) + 반숙란', meta: '약 350kcal · 편의점 간편식' },
+                { title: '저지방 플레인요거트 + 방울토마토 + 아몬드', meta: '약 270kcal · 편의점 간편식' },
+                { title: '크래미 + 컵샐러드 + 블랙커피', meta: '약 260kcal · 편의점 간편식' },
+                { title: '곤약밥 + 구운 닭가슴살 + 미역국 컵', meta: '약 370kcal · 편의점 간편식' }
+            ],
+            'sugar-free': [
+                { title: '삶은 계란 2알 + 스트링치즈 + 무가당 녹차', meta: '약 280kcal · 저당 간편식' },
+                { title: '닭가슴살 팩 + 컵샐러드(오리엔탈) + 제로음료', meta: '약 300kcal · 저당 간편식' },
+                { title: '두부면 샐러드 + 반숙란 + 탄산수', meta: '약 320kcal · 저당 간편식' },
+                { title: '훈제오리 슬라이스 + 양배추 샐러드 + 보리차', meta: '약 390kcal · 저당 간편식' },
+                { title: '무가당 두유 + 구운란 2알 + 견과류 1봉', meta: '약 340kcal · 저당 간편식' },
+                { title: '연두부 + 간장 소량 + 컵샐러드', meta: '약 250kcal · 저당 간편식' },
+                { title: '참치 캔(물담금) + 방울토마토 + 치즈', meta: '약 310kcal · 저당 간편식' },
+                { title: '그릭요거트(무가당) + 치아/견과류 + 아메리카노', meta: '약 290kcal · 저당 간편식' },
+                { title: '닭가슴살 소시지(저당) + 오이 스틱 + 녹차', meta: '약 270kcal · 저당 간편식' }
+            ],
+            'low-fat': [
+                { title: '연두부 + 현미밥 + 저염 간장', meta: '약 330kcal · 저지방 간편식' },
+                { title: '구운란 흰자 2알 + 컵샐러드 + 보리차', meta: '약 240kcal · 저지방 간편식' },
+                { title: '닭가슴살 팩 + 단호박 팩 + 녹차', meta: '약 320kcal · 저지방 간편식' },
+                { title: '북어국 컵밥 + 훈제란 + 방울토마토', meta: '약 340kcal · 저지방 간편식' },
+                { title: '오트밀 + 저지방 우유 + 바나나', meta: '약 350kcal · 저지방 간편식' },
+                { title: '두부면 + 컵샐러드 + 아메리카노', meta: '약 290kcal · 저지방 간편식' },
+                { title: '크래미 + 주먹밥 1개 + 헛개차', meta: '약 360kcal · 저지방 간편식' },
+                { title: '황태채 컵국 + 반숙란 + 사과 조각', meta: '약 300kcal · 저지방 간편식' },
+                { title: '저지방 요거트 + 블루베리 + 곤약젤리', meta: '약 250kcal · 저지방 간편식' }
+            ],
+            'anti-inflammatory': [
+                { title: '연어 샐러드 + 무가당 녹차 + 아몬드', meta: '약 380kcal · 항산화 간편식' },
+                { title: '방울토마토 컵 + 삶은 계란 + 올리브 팩', meta: '약 290kcal · 항산화 간편식' },
+                { title: '두부 샐러드 + 견과류 1봉 + 보리차', meta: '약 340kcal · 항산화 간편식' },
+                { title: '오트밀 + 무가당 두유 + 블루베리', meta: '약 360kcal · 항산화 간편식' },
+                { title: '닭가슴살 팩 + 브로콜리/양배추 컵 + 녹차', meta: '약 310kcal · 항산화 간편식' },
+                { title: '호두 소포장 + 저지방 요거트 + 바나나', meta: '약 350kcal · 항산화 간편식' },
+                { title: '구운란 2알 + 단호박 샐러드 + 허브티', meta: '약 330kcal · 항산화 간편식' },
+                { title: '연두부 + 들기름/김자반 + 현미밥', meta: '약 390kcal · 항산화 간편식' },
+                { title: '크래미 샐러드 + 방울토마토 + 탄산수', meta: '약 270kcal · 항산화 간편식' }
+            ],
+            'hypertension-care': [
+                { title: '무염 아몬드 + 사과 조각 + 무가당 두유', meta: '약 320kcal · 저나트륨 간편식' },
+                { title: '삶은 계란 2알 + 방울토마토 + 보리차', meta: '약 250kcal · 저나트륨 간편식' },
+                { title: '단호박 팩 + 그릭요거트 + 바나나', meta: '약 360kcal · 저나트륨 간편식' },
+                { title: '닭가슴살(저염) + 컵샐러드(드레싱 반) + 녹차', meta: '약 300kcal · 저나트륨 간편식' },
+                { title: '연두부 + 오이 스틱 + 현미밥 반 공기', meta: '약 310kcal · 저나트륨 간편식' },
+                { title: '오트밀 + 저지방 우유 + 호두', meta: '약 370kcal · 저나트륨 간편식' },
+                { title: '훈제란 2알 + 브로콜리 팩 + 탄산수', meta: '약 240kcal · 저나트륨 간편식' },
+                { title: '토마토 주스(무가당) + 통밀빵 + 치즈', meta: '약 340kcal · 저나트륨 간편식' },
+                { title: '두부 샐러드 + 고구마 팩 + 헛개차', meta: '약 350kcal · 저나트륨 간편식' }
+            ],
+            muscle_gain: [
+                { title: '프로틴 셰이크 + 바나나 + 구운란 2알', meta: '약 520kcal · 고단백 간편식' },
+                { title: '닭가슴살 스테이크 + 현미 컵밥 + 두유', meta: '약 590kcal · 고단백 간편식' },
+                { title: '참치 삼각김밥 2개 + 닭가슴살 바 + 우유', meta: '약 640kcal · 고단백 간편식' },
+                { title: '소고기 컵밥 + 반숙란 2알 + 단백질 음료', meta: '약 630kcal · 고단백 간편식' },
+                { title: '에그 샌드위치 + 닭가슴살 팩 + 그릭요거트', meta: '약 580kcal · 고단백 간편식' },
+                { title: '훈제오리 팩 + 햇반 + 미역국 컵', meta: '약 620kcal · 고단백 간편식' },
+                { title: '고단백 도시락 + 삶은 계란 + 아메리카노', meta: '약 600kcal · 고단백 간편식' },
+                { title: '닭가슴살 큐브 2팩 + 고구마 + 저지방 우유', meta: '약 560kcal · 고단백 간편식' },
+                { title: '그릭요거트 + 프로틴 바 + 견과류 1봉', meta: '약 540kcal · 고단백 간편식' }
+            ],
+            western: [
+                { title: '햄치즈 크루아상 + 콘스프 + 아메리카노', meta: '약 490kcal · 편의점 양식' },
+                { title: 'BLT 샌드위치 + 토마토 주스 + 삶은 계란', meta: '약 460kcal · 편의점 양식' },
+                { title: '리코타 샐러드 + 바게트 조각 + 탄산수', meta: '약 410kcal · 편의점 양식' },
+                { title: '크림 파스타 컵 + 방울토마토 + 녹차', meta: '약 520kcal · 편의점 양식' },
+                { title: '치킨텐더 랩 + 양송이 스프 + 제로음료', meta: '약 480kcal · 편의점 양식' },
+                { title: '베이글 + 크림치즈 + 구운란 2알', meta: '약 470kcal · 편의점 양식' },
+                { title: '참치 샌드위치 + 감자 샐러드 + 우유', meta: '약 510kcal · 편의점 양식' },
+                { title: '또띠아 롤 + 그릭요거트 + 바나나', meta: '약 450kcal · 편의점 양식' },
+                { title: '치즈 뇨끼/리조또 컵 + 컵샐러드 + 허브티', meta: '약 500kcal · 편의점 양식' }
+            ],
+            chinese: [
+                { title: '짜장 컵밥 + 반숙란 2알 + 보리차', meta: '약 540kcal · 편의점 중식' },
+                { title: '마파두부 덮밥 + 컵계란국 + 제로음료', meta: '약 520kcal · 편의점 중식' },
+                { title: '짬뽕 컵면(국물 반) + 닭가슴살 바 + 녹차', meta: '약 490kcal · 편의점 중식' },
+                { title: '새우볶음밥 + 훈제란 + 옥수수수염차', meta: '약 530kcal · 편의점 중식' },
+                { title: '유산슬 덮밥 + 단무지 + 우롱차', meta: '약 480kcal · 편의점 중식' },
+                { title: '닭가슴살 볶음밥 + 미소 컵국 + 토마토', meta: '약 470kcal · 편의점 중식' },
+                { title: '만두 4알 + 컵계란국 + 양배추 샐러드', meta: '약 460kcal · 편의점 중식' },
+                { title: '사천짜장 덮밥 + 삶은 계란 + 탄산수', meta: '약 550kcal · 편의점 중식' },
+                { title: '게살 볶음밥 + 어묵 컵국 + 녹차', meta: '약 500kcal · 편의점 중식' }
+            ],
+            asian: [
+                { title: '베트남 쌀국수 컵 + 닭가슴살 팩 + 녹차', meta: '약 380kcal · 편의점 아시안' },
+                { title: '카레 컵밥 + 반숙란 2알 + 보리차', meta: '약 510kcal · 편의점 아시안' },
+                { title: '유부 우동 컵 + 훈제란 + 양배추 샐러드', meta: '약 440kcal · 편의점 아시안' },
+                { title: '월남쌈 팩 + 무가당 탄산수 + 두유', meta: '약 330kcal · 편의점 아시안' },
+                { title: '돈까스 덮밥 컵 + 컵미소국 + 녹차', meta: '약 560kcal · 편의점 아시안' },
+                { title: '데리야끼 닭꼬치 + 주먹밥 + 보리차', meta: '약 470kcal · 편의점 아시안' },
+                { title: '팟타이 컵면 + 삶은 계란 + 라임 탄산수', meta: '약 430kcal · 편의점 아시안' },
+                { title: '오차즈케/미소 컵밥 + 크래미 + 녹차', meta: '약 370kcal · 편의점 아시안' },
+                { title: '연어 초밥 팩 + 컵장국 + 방울토마토', meta: '약 460kcal · 편의점 아시안' }
+            ],
+            easy: [
+                { title: '삼각김밥 2개 + 반숙란 + 보리차', meta: '약 460kcal · 초간편 식사' },
+                { title: '컵밥 + 닭가슴살 소시지 + 녹차', meta: '약 490kcal · 초간편 식사' },
+                { title: '에그 샌드위치 + 우유 + 바나나', meta: '약 450kcal · 초간편 식사' },
+                { title: '훈제란 2알 + 그릭요거트 + 견과류 1봉', meta: '약 370kcal · 초간편 식사' },
+                { title: '소고기 죽 + 맛김 + 방울토마토', meta: '약 390kcal · 초간편 식사' },
+                { title: '닭가슴살 샐러드 + 현미주먹밥 + 제로음료', meta: '약 380kcal · 초간편 식사' },
+                { title: '유부초밥 + 컵우동(국물 반) + 탄산수', meta: '약 480kcal · 초간편 식사' },
+                { title: '연두부 + 김자반 + 햇반 작은공기', meta: '약 360kcal · 초간편 식사' },
+                { title: '프로틴 음료 + 치즈스틱 + 사과 조각', meta: '약 350kcal · 초간편 식사' }
+            ],
+            baby_1: [
+                { title: '실온 쌀미음 파우치 + 아기 보리차', meta: '외출 시 간편 대체 · 초기' },
+                { title: '초기 소고기 채소죽 파우치 + 무가당 사과즙', meta: '외출 시 간편 대체 · 초기' },
+                { title: '단호박 퓨레 파우치 + 아기 쌀과자', meta: '외출 시 간편 대체 · 초기' },
+                { title: '고구마 퓨레 + 실온 쌀 이유식', meta: '외출 시 간편 대체 · 초기' },
+                { title: '배·도라지 퓨레 + 아기 보리차', meta: '외출 시 간편 대체 · 초기' },
+                { title: '초기 닭고기 미음 + 아기 떡뻥', meta: '외출 시 간편 대체 · 초기' },
+                { title: '브로콜리 감자죽 파우치 + 생수', meta: '외출 시 간편 대체 · 초기' },
+                { title: '애호박 쌀미음 + 과일 퓨레 소포장', meta: '외출 시 간편 대체 · 초기' },
+                { title: '사과 바나나 퓨레 + 초기 쌀죽', meta: '외출 시 간편 대체 · 초기' }
+            ],
+            baby_2: [
+                { title: '중기 소고기 무른밥 + 아기 보리차', meta: '외출 시 간편 대체 · 중기' },
+                { title: '중기 닭고기 단호박죽 + 바나나', meta: '외출 시 간편 대체 · 중기' },
+                { title: '아기 치즈(저염) + 고구마 스틱 + 과일 퓨레', meta: '외출 시 간편 대체 · 중기' },
+                { title: '중기 연두부 채소죽 + 아기 쌀과자', meta: '외출 시 간편 대체 · 중기' },
+                { title: '아기 플레인요거트 + 바나나 + 떡뻥', meta: '외출 시 간편 대체 · 중기' },
+                { title: '중기 한우 브로콜리죽 + 배즙', meta: '외출 시 간편 대체 · 중기' },
+                { title: '실온 채소 리조또 파우치 + 보리차', meta: '외출 시 간편 대체 · 중기' },
+                { title: '중기 흰살생선 죽 + 사과 퓨레', meta: '외출 시 간편 대체 · 중기' },
+                { title: '아기 고구마 퓨레 + 무른밥 파우치', meta: '외출 시 간편 대체 · 중기' }
+            ],
+            baby_3: [
+                { title: '아기 카레 덮밥 소스 + 햇반 + 아기 김', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '짜장 유아 덮밥 소스 + 진밥 + 바나나', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '삶은 계란 + 아기 치즈 + 플레인요거트', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '아기 곰탕/미역국 팩 + 햇반 + 맛김', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '유아용 볶음밥 파우치 + 보리차', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '단호박 팩 + 아기 우유 + 사과 조각', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '소고기 불고기 덮밥 소스 + 진밥', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '유아용 우동 팩(국물 적게) + 계란', meta: '외출 시 간편 한 끼 · 유아식' },
+                { title: '아기 쌀국수 컵 + 바나나 + 보리차', meta: '외출 시 간편 한 끼 · 유아식' }
+            ]
+        };
+
+        function getWeekConvenienceCombos(dietKey, profile) {
+            const base = Array.isArray(profile.convenience) ? profile.convenience : [];
+            const extra = Array.isArray(EXTRA_CONVENIENCE[dietKey]) ? EXTRA_CONVENIENCE[dietKey] : [];
+            const seen = new Set();
+            const pool = [];
+            [...base, ...extra].forEach(it => {
+                if (it && it.title && !seen.has(it.title)) {
+                    seen.add(it.title);
+                    pool.push(it);
+                }
+            });
+            if (activeStartDay === 1 && activeEndDay === 30) {
+                return pool;
+            }
+            let weekIdx = 0;
+            if (activeStartDay >= 8 && activeStartDay <= 14) weekIdx = 1;
+            else if (activeStartDay >= 15 && activeStartDay <= 21) weekIdx = 2;
+            else if (activeStartDay >= 22) weekIdx = 3;
+            const slice = pool.slice(weekIdx * 3, weekIdx * 3 + 3);
+            return slice.length > 0 ? slice : pool.slice(0, 3);
+        }
+
+        function getActiveDietProfile() {
+            const key = (savedState && savedState.cuisineOpt) ? String(savedState.cuisineOpt) : 'all';
+            return DIET_PROFILES[key] || DIET_PROFILES.all;
+        }
+
+        // ---------- TAB 2: 밀키트·반찬 ----------
+        function matchCatalog(catalog, mealsText, maxCount) {
+            const scored = catalog.map((item, idx) => {
+                let score = 0;
+                item.keywords.forEach(k => {
+                    if (mealsText.includes(k)) score += 1;
+                });
+                return { item, score, idx };
+            });
+            scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+            return scored.slice(0, maxCount).map(s => s.item);
+        }
+
+        function getWeekLabel() {
+            if (activeStartDay === 1 && activeEndDay === 7) return '1주차';
+            if (activeStartDay === 8 && activeEndDay === 14) return '2주차';
+            if (activeStartDay === 15 && activeEndDay === 21) return '3주차';
+            if (activeStartDay === 22 && activeEndDay === 30) return '4주차';
+            if (activeStartDay === 1 && activeEndDay === 30) return '전체';
+            return `${activeStartDay}~${activeEndDay}일`;
+        }
+
+        function getSlotLabel(slot, rawLabel) {
+            if (rawLabel) return String(rawLabel);
+            if (slot === 'B') return '아침';
+            if (slot === 'S') return '점심';
+            if (slot === 'P') return '저녁';
+            return '식사';
+        }
+
+        function formatDayOccurrences(occurrences) {
+            if (!occurrences || occurrences.length === 0) return '';
+            if (occurrences.length === 1) {
+                return `${occurrences[0].day}일차 ${occurrences[0].label}`;
+            }
+            if (occurrences.length === 2) {
+                const a = occurrences[0];
+                const b = occurrences[1];
+                if (a.day === b.day) {
+                    return `${a.day}일차 ${a.label}·${b.label}`;
+                }
+                return `${a.day}일차·${b.day}일차`;
+            }
+            return `${occurrences[0].day}일차 외 ${occurrences.length - 1}회`;
+        }
+
+        function extractWeekDishes() {
+            const days = getWeekDays();
+            const map = new Map();
+            days.forEach(d => {
+                const dayNum = Number(d.day) || 0;
+                (d.meals || []).forEach(m => {
+                    const dish = m && m.d;
+                    const rawName = dish && dish.n ? String(dish.n).trim() : '';
+                    if (!rawName) return;
+                    const slot = m.t ? String(m.t) : '';
+                    const label = getSlotLabel(slot, m.l);
+                    if (!map.has(rawName)) {
+                        const rawPrice = Number(dish.p);
+                        const rawKcal = Number(dish.k);
+                        map.set(rawName, {
+                            name: rawName,
+                            price: Number.isFinite(rawPrice) && rawPrice > 0 ? Math.round(rawPrice) : 8500,
+                            kcal: Number.isFinite(rawKcal) && rawKcal > 0 ? Math.round(rawKcal) : 0,
+                            ingredients: Array.isArray(dish.i) ? dish.i : [],
+                            category: dish.c ? String(dish.c) : '',
+                            firstDay: dayNum,
+                            firstSlot: slot,
+                            firstLabel: label,
+                            occurrences: []
+                        });
+                    }
+                    map.get(rawName).occurrences.push({ day: dayNum, slot, label });
+                });
+            });
+            const list = Array.from(map.values());
+            list.forEach(item => {
+                item.dayBadge = formatDayOccurrences(item.occurrences);
+            });
+            return list;
+        }
+
+        const MAIN_KEEP_RE = /(삼계탕|닭볶음탕|갈비탕|해물탕|감자탕|매운탕|부대찌개|김치찌개|된장찌개|순두부찌개|청국장|추어탕|설렁탕|곰탕|육개장|전골|국밥|쌀국수|칼국수|우동|라면|비빔밥|덮밥|볶음밥|쌈밥|파스타|리조또|샐러드|포케|샌드위치|토스트|스테이크|오믈렛|찌개|찜|불고기|제육|갈비|돈까스|돈가스|카레|그라탕|버거|피자)/;
+        const SIDE_SOUP_RE = /(국$|탕$|죽$|스프|수프|미소|나물|무침|조림|김치|겉절이|깍두기|장아찌|반찬|장조림|계란말이|달걀말이|멸치|어묵볶음|진미채|연근|우엉|동치미|피클|절임|호박전|부추전|두부부침|시금치|콩나물|숙주|미나리)/;
+
+        function classifyMealkitDishes(dishes) {
+            const mains = [];
+            const sides = [];
+            dishes.forEach(d => {
+                if (SIDE_SOUP_RE.test(d.name) && !MAIN_KEEP_RE.test(d.name)) {
+                    sides.push(d);
+                } else {
+                    mains.push(d);
+                }
+            });
+            // Keep both cards cleanly populated when a week skews heavily to one type
+            if (sides.length === 0 && mains.length >= 4) {
+                const target = Math.max(1, Math.floor(mains.length * 0.28));
+                const sortedIdx = mains
+                    .map((d, idx) => ({ idx, score: (d.firstSlot === 'B' ? 0 : 1000) + (d.kcal || 400) }))
+                    .sort((a, b) => a.score - b.score)
+                    .slice(0, target)
+                    .map(x => x.idx);
+                const moveSet = new Set(sortedIdx);
+                const nextMains = [];
+                mains.forEach((d, idx) => {
+                    if (moveSet.has(idx)) sides.push(d);
+                    else nextMains.push(d);
+                });
+                return { mains: nextMains, sides };
+            }
+            if (mains.length === 0 && sides.length >= 4) {
+                const target = Math.max(1, Math.ceil(sides.length * 0.5));
+                const sortedIdx = sides
+                    .map((d, idx) => ({ idx, score: -(d.kcal || 300) }))
+                    .sort((a, b) => a.score - b.score)
+                    .slice(0, target)
+                    .map(x => x.idx);
+                const moveSet = new Set(sortedIdx);
+                const nextSides = [];
+                sides.forEach((d, idx) => {
+                    if (moveSet.has(idx)) mains.push(d);
+                    else nextSides.push(d);
+                });
+                return { mains, sides: nextSides };
+            }
+            return { mains, sides };
+        }
+
+        function formatMealkitName(rawName, isMain) {
+            if (!isMain) return rawName;
+            if (/(밀키트|키트|팩|세트|도시락)$/.test(rawName)) return rawName;
+            return `${rawName} 밀키트`;
+        }
+
+        function updateMealkitSummary() {
+            let count = 0;
+            let total = 0;
+            activeMealkitItems.forEach(it => {
+                if (mealkitCheckedMap[it.id]) {
+                    count += 1;
+                    total += it.scaledPrice;
+                }
+            });
+            const textEl = document.getElementById('mealkitSummaryText');
+            const btn = document.getElementById('copyMealkitBtn');
+            if (textEl) textEl.textContent = `선택 ${count}개 · 예상 ${total.toLocaleString()}원`;
+            if (btn) btn.disabled = count === 0;
+        }
+
+        function renderMealkitTab(content) {
+            const profile = getActiveDietProfile();
+            const weekLabel = getWeekLabel();
+            const people = Math.max(1, parseInt(savedState && savedState.people, 10) || 2);
+            const dishes = extractWeekDishes();
+            const { mains, sides } = classifyMealkitDishes(dishes);
+
+            const toMealkitItem = (d, isMain) => {
+                const displayName = formatMealkitName(d.name, isMain);
+                const scaledPrice = Math.max(1000, Math.round((d.price * people) / 100) * 100);
+                return {
+                    id: `mk_dyn_${d.name}`,
+                    name: displayName,
+                    query: displayName,
+                    dayBadge: d.dayBadge,
+                    scaledPrice,
+                    isMain
+                };
+            };
+
+            const mkItems = mains.map(d => toMealkitItem(d, true));
+            const bcItems = sides.map(d => toMealkitItem(d, false));
+            activeMealkitItems = [...mkItems, ...bcItems];
+
+            const frag = document.createDocumentFragment();
+            frag.appendChild(createSummaryStrip(`${profile.label} 맞춤 · ${weekLabel} 메뉴 ${dishes.length}개`, '조리 10분 이하'));
+            frag.appendChild(createAffiliateNote());
+
+            const stack = document.createElement('div');
+            stack.className = 'cards-stack';
+
+            const sections = [
+                { key: 'mealkit_main', title: `${weekLabel} 메인 밀키트 (${mkItems.length})`, badge: '간편 조리', items: mkItems },
+                { key: 'mealkit_side', title: `${weekLabel} 국·반찬 (${bcItems.length})`, badge: '곁들임', items: bcItems }
+            ];
+
+            sections.forEach(sec => {
+                if (sec.items.length === 0) return;
+                const rows = document.createElement('div');
+                rows.className = 'cat-rows';
+
+                sec.items.forEach(item => {
+                    const isChecked = !!mealkitCheckedMap[item.id];
+                    const row = document.createElement('div');
+                    row.className = 'item-row' + (isChecked ? ' checked' : '');
+
+                    const label = document.createElement('label');
+                    label.className = 'item-check-label';
+
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.className = 'ing-checkbox';
+                    cb.checked = isChecked;
+                    cb.addEventListener('change', () => {
+                        if (cb.checked) mealkitCheckedMap[item.id] = true;
+                        else delete mealkitCheckedMap[item.id];
+                        row.classList.toggle('checked', cb.checked);
+                        saveJson(MEALKIT_CHECKED_KEY, mealkitCheckedMap);
+                        updateMealkitSummary();
+                    });
+
+                    const info = document.createElement('div');
+                    info.className = 'item-info';
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'item-name';
+                    nameEl.textContent = item.name;
+                    const subEl = document.createElement('span');
+                    subEl.className = 'item-sub';
+                    subEl.textContent = `${item.dayBadge} · ${people}인분 · 약 ${item.scaledPrice.toLocaleString()}원`;
+                    info.append(nameEl, subEl);
+                    label.append(cb, info);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'item-actions';
+
+                    const cp = document.createElement('a');
+                    cp.href = buildCoupangUrl(item.query);
+                    cp.target = '_blank';
+                    cp.rel = 'noopener noreferrer';
+                    cp.className = 'pill-cp';
+                    cp.textContent = '쿠팡';
+
+                    const pick = document.createElement('a');
+                    pick.href = `masterpick.html?q=${encodeURIComponent(item.query)}`;
+                    pick.className = 'pill-pick';
+                    pick.textContent = '선생픽';
+
+                    actions.append(cp, pick);
+                    row.append(label, actions);
+                    rows.appendChild(row);
+                });
+
+                stack.appendChild(createAccordionCard({
+                    key: sec.key,
+                    title: sec.title,
+                    badge: sec.badge,
+                    rowsEl: rows
+                }));
+            });
+
+            frag.appendChild(stack);
+            content.replaceChildren(frag);
+            updateMealkitSummary();
+        }
+
+        // ---------- TAB 3: 사먹기·배달 ----------
+        function buildEatoutSuggestions(profile, dishes) {
+            const suggestions = [];
+            const usedRuleMenus = new Set();
+            const sourceDishes = Array.isArray(dishes) ? dishes : extractWeekDishes();
+            const rules = Array.isArray(profile.eatout) ? profile.eatout : [];
+
+            sourceDishes.forEach(d => {
+                const matchedRule = rules.find(rule =>
+                    !usedRuleMenus.has(rule.menu) &&
+                    Array.isArray(rule.keys) &&
+                    rule.keys.some(k => d.name.includes(k))
+                );
+                let menuName = d.name;
+                let kcalText = d.kcal > 0
+                    ? `약 ${d.kcal.toLocaleString()} kcal · 배달 검색`
+                    : '간편 배달·외식 검색';
+
+                if (matchedRule) {
+                    usedRuleMenus.add(matchedRule.menu);
+                    menuName = matchedRule.menu;
+                    kcalText = matchedRule.kcal || kcalText;
+                }
+
+                suggestions.push({
+                    dayBadge: d.dayBadge,
+                    orig: d.name,
+                    menu: menuName,
+                    kcal: kcalText
+                });
+            });
+
+            return suggestions;
+        }
+
+        function renderEatoutTab(content) {
+            const profile = getActiveDietProfile();
+            const weekLabel = getWeekLabel();
+            const dishes = extractWeekDishes();
+            const suggestions = buildEatoutSuggestions(profile, dishes);
+
+            const frag = document.createDocumentFragment();
+            frag.appendChild(createSummaryStrip(`${profile.label} 맞춤 · ${weekLabel} 대체 ${suggestions.length}개`, '누르면 메뉴 자동 복사'));
+
+            const stack = document.createElement('div');
+            stack.className = 'cards-stack';
+
+            const recRows = document.createElement('div');
+            recRows.className = 'cat-rows';
+            suggestions.forEach(sug => {
+                const row = document.createElement('div');
+                row.className = 'item-row';
+
+                const info = document.createElement('div');
+                info.className = 'item-info';
+                const badge = document.createElement('span');
+                badge.className = 'replace-badge';
+                badge.textContent = `${sug.dayBadge} · ${sug.orig} 대신`;
+                const name = document.createElement('span');
+                name.className = 'item-name';
+                name.textContent = sug.menu;
+                const kcal = document.createElement('span');
+                kcal.className = 'item-sub';
+                kcal.textContent = sug.kcal;
+                info.append(badge, name, kcal);
+
+                const btnStack = document.createElement('div');
+                btnStack.className = 'eats-stack';
+
+                const cpEatsBtn = document.createElement('button');
+                cpEatsBtn.type = 'button';
+                cpEatsBtn.className = 'pill-eats';
+                cpEatsBtn.textContent = '쿠팡이츠 ↗';
+                cpEatsBtn.addEventListener('click', () => handleCoupangEatsClick(sug.menu));
+
+                const baeminBtn = document.createElement('button');
+                baeminBtn.type = 'button';
+                baeminBtn.className = 'pill-baemin';
+                baeminBtn.textContent = '배민 ↗';
+                baeminBtn.addEventListener('click', () => handleBaeminClick(sug.menu));
+
+                btnStack.append(cpEatsBtn, baeminBtn);
+                row.append(info, btnStack);
+                recRows.appendChild(row);
+            });
+            stack.appendChild(createAccordionCard({
+                key: 'eatout_rec',
+                title: `${weekLabel} 대체 추천 (${suggestions.length})`,
+                badge: `${profile.label}`,
+                rowsEl: recRows
+            }));
+
+            const CONV_QUERIES = {
+                all: '편의점 도시락',
+                korean: '편의점 한식 도시락',
+                diet: '편의점 샐러드',
+                fattyliver: '편의점 두부 샐러드',
+                'sugar-free': '편의점 저당',
+                'low-fat': '편의점 닭가슴살',
+                'anti-inflammatory': '편의점 샐러드',
+                'hypertension-care': '편의점 샐러드',
+                muscle_gain: '편의점 닭가슴살',
+                western: '편의점 샌드위치',
+                chinese: '편의점 덮밥',
+                asian: '편의점 쌀국수',
+                easy: '편의점 간편식',
+                baby_1: '편의점 이유식',
+                baby_2: '편의점 이유식',
+                baby_3: '편의점 유아식'
+            };
+            const dietKey = (savedState && savedState.cuisineOpt) ? String(savedState.cuisineOpt) : 'all';
+            const convKeyword = CONV_QUERIES[dietKey] || '편의점';
+
+            const weekCombos = getWeekConvenienceCombos(dietKey, profile);
+            const cvsRows = document.createElement('div');
+            cvsRows.className = 'cat-rows';
+            weekCombos.forEach(c => {
+                const row = document.createElement('div');
+                row.className = 'item-row';
+
+                const info = document.createElement('div');
+                info.className = 'item-info';
+                const title = document.createElement('span');
+                title.className = 'item-name';
+                title.textContent = c.title;
+                const meta = document.createElement('span');
+                meta.className = 'item-sub';
+                meta.textContent = c.meta;
+                info.append(title, meta);
+
+                const btnStack = document.createElement('div');
+                btnStack.className = 'eats-stack';
+
+                const cpEatsBtn = document.createElement('button');
+                cpEatsBtn.type = 'button';
+                cpEatsBtn.className = 'pill-eats';
+                cpEatsBtn.textContent = '쿠팡이츠 ↗';
+                cpEatsBtn.addEventListener('click', () => handleCoupangEatsClick(c.query || convKeyword));
+
+                const baeminBtn = document.createElement('button');
+                baeminBtn.type = 'button';
+                baeminBtn.className = 'pill-baemin';
+                baeminBtn.textContent = '배민 ↗';
+                baeminBtn.addEventListener('click', () => handleBaeminClick(c.query || convKeyword));
+
+                btnStack.append(cpEatsBtn, baeminBtn);
+                row.append(info, btnStack);
+                cvsRows.appendChild(row);
+            });
+            stack.appendChild(createAccordionCard({
+                key: 'eatout_cvs',
+                title: `초간편 편의점 조합 (${weekCombos.length})`,
+                badge: '편의점·배달',
+                rowsEl: cvsRows
+            }));
+
+            frag.appendChild(stack);
+
+            const footerNote = document.createElement('p');
+            footerNote.className = 'tab-footer-note';
+            footerNote.textContent = '버튼을 누르면 메뉴명이 복사되고 선택한 배달 앱이 열려요';
+            frag.appendChild(footerNote);
+
+            content.replaceChildren(frag);
+        }
+
+        function isAndroidWebView() {
+            const ua = navigator.userAgent || '';
+            return Boolean(window.AndroidApp) || (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+        }
+
+        function isAndroidBrowser() {
+            const ua = navigator.userAgent || '';
+            return /Android/i.test(ua) && !isAndroidWebView();
+        }
+
+        async function handleBaeminClick(menuName) {
+            await copyText(menuName);
+
+            if (isAndroidWebView()) {
+                showToast(`${menuName} 복사됨 · 배민 앱에 붙여넣으세요`);
+                setTimeout(() => {
+                    try {
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = 'baemin://';
+                        document.body.appendChild(iframe);
+                        setTimeout(() => {
+                            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                        }, 1200);
+                    } catch {}
+                }, 150);
                 return;
             }
 
-            aggregatedItems = aggregateIngredients();
-            const list = document.createElement('div');
-            list.className = 'ing-list';
+            if (isAndroidBrowser()) {
+                showToast(`${menuName} 복사됨 · 배민 여는 중`);
+                setTimeout(() => {
+                    window.location.href = 'intent://#Intent;scheme=baemin;package=com.sampleapp;S.browser_fallback_url=https%3A%2F%2Fwww.baemin.com%2F;end';
+                }, 150);
+                return;
+            }
 
-            aggregatedItems.forEach(item => {
-                const isChecked = !!checkedMap[item.name];
-                const row = document.createElement('div');
-                row.className = 'ing-row' + (isChecked ? ' checked' : '');
+            showToast(`${menuName} 복사됨 · 배민 웹으로 이동`);
+            setTimeout(() => {
+                window.open('https://www.baemin.com/', '_blank', 'noopener,noreferrer');
+            }, 150);
+        }
 
-                const label = document.createElement('label');
-                label.className = 'ing-check-label';
+        async function handleCoupangEatsClick(menuName) {
+            await copyText(menuName);
 
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.className = 'ing-checkbox';
-                cb.checked = isChecked;
-                cb.addEventListener('change', () => {
-                    if (cb.checked) {
-                        checkedMap[item.name] = true;
-                    } else {
-                        delete checkedMap[item.name];
-                    }
-                    row.classList.toggle('checked', cb.checked);
-                    saveChecked();
-                    updateCounts();
-                });
+            if (isAndroidWebView()) {
+                showToast(`${menuName} 복사됨 · 쿠팡이츠 여는 중`);
+                setTimeout(() => {
+                    try {
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = 'coupangeats://';
+                        document.body.appendChild(iframe);
+                        setTimeout(() => {
+                            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                        }, 1200);
+                    } catch {}
+                    showToast(`${menuName} 복사됨 · 쿠팡이츠 앱에 붙여넣으세요`);
+                }, 150);
+                return;
+            }
 
-                const textWrap = document.createElement('div');
-                textWrap.className = 'ing-text';
+            showToast(`${menuName} 복사됨 · 쿠팡이츠 여는 중`);
+            setTimeout(() => {
+                if (isAndroidBrowser()) {
+                    window.location.href = 'intent://#Intent;scheme=coupangeats;package=com.coupang.mobile.eats;S.browser_fallback_url=https%3A%2F%2Fwww.coupangeats.com%2F;end';
+                } else {
+                    window.open('https://www.coupangeats.com/', '_blank', 'noopener,noreferrer');
+                }
+            }, 150);
+        }
 
-                const nameEl = document.createElement('span');
-                nameEl.className = 'ing-name';
-                nameEl.textContent = item.name;
+        function updateBottomBars() {
+            const cookBar = document.getElementById('cookBottomBar');
+            const mkBar = document.getElementById('mealkitBottomBar');
+            const hasPlan = savedState && Array.isArray(savedState.plan) && savedState.plan.length > 0;
+            cookBar.classList.toggle('hidden', !hasPlan || activeMode !== 'cook');
+            mkBar.classList.toggle('hidden', !hasPlan || activeMode !== 'mealkit');
+        }
 
-                const qtyEl = document.createElement('span');
-                qtyEl.className = 'ing-qty';
-                qtyEl.textContent = item.qtyLabel;
+        function render() {
+            const content = document.getElementById('contentArea');
+            updateBottomBars();
 
-                textWrap.append(nameEl, qtyEl);
-                label.append(cb, textWrap);
+            if (!savedState || !Array.isArray(savedState.plan) || savedState.plan.length === 0) {
+                content.replaceChildren(createEmptyState());
+                return;
+            }
 
-                const actions = document.createElement('div');
-                actions.className = 'ing-actions';
-
-                const cp = document.createElement('a');
-                cp.href = buildCoupangUrl(item.name);
-                cp.target = '_blank';
-                cp.rel = 'noopener noreferrer';
-                cp.className = 'btn-cp';
-                cp.textContent = '쿠팡';
-
-                const pick = document.createElement('a');
-                pick.href = `masterpick.html?q=${encodeURIComponent(item.name)}`;
-                pick.className = 'btn-pick';
-                pick.textContent = '선생픽';
-
-                actions.append(cp, pick);
-                row.append(label, actions);
-                list.appendChild(row);
-            });
-
-            content.replaceChildren(list);
-            updateCounts();
+            if (activeMode === 'cook') {
+                renderCookTab(content);
+            } else if (activeMode === 'mealkit') {
+                renderMealkitTab(content);
+            } else {
+                renderEatoutTab(content);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -791,8 +2460,11 @@
             } catch {
                 savedState = null;
             }
-            checkedMap = loadChecked();
+            checkedMap = loadJson(CHECKED_KEY);
+            mealkitCheckedMap = loadJson(MEALKIT_CHECKED_KEY);
+            collapsedMap = loadJson(COLLAPSED_KEY);
 
+            // Weekly tab switch
             document.querySelectorAll('.seg-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const parts = (btn.dataset.range || '1-7').split('-').map(n => parseInt(n, 10));
@@ -807,71 +2479,56 @@
                 });
             });
 
-            document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
-                if (aggregatedItems.length === 0) return;
-                const shouldCheck = e.target.checked;
-                aggregatedItems.forEach(it => {
-                    if (shouldCheck) {
-                        checkedMap[it.name] = true;
-                    } else {
-                        delete checkedMap[it.name];
-                    }
+            // 3-way mode switch
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeMode = btn.dataset.mode || 'cook';
+                    document.querySelectorAll('.mode-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    render();
                 });
-                saveChecked();
-                render();
-                showToast(shouldCheck ? '현재 탭 재료를 모두 체크했어요.' : '현재 탭 체크를 모두 해제했어요.');
             });
 
+            // Reset checks
             document.getElementById('resetChecksBtn').addEventListener('click', () => {
-                checkedMap = {};
-                saveChecked();
-                render();
-                showToast('장보기 체크를 모두 초기화했어요.');
+                if (activeMode === 'cook') {
+                    delete checkedMap[rangeKey()];
+                    saveJson(CHECKED_KEY, checkedMap);
+                    render();
+                    showToast('현재 주차 재료 체크를 초기화했어요.');
+                } else if (activeMode === 'mealkit') {
+                    mealkitCheckedMap = {};
+                    saveJson(MEALKIT_CHECKED_KEY, mealkitCheckedMap);
+                    render();
+                    showToast('밀키트·반찬 선택을 초기화했어요.');
+                } else {
+                    showToast('사먹기·배달 탭에는 초기화할 체크가 없어요.');
+                }
             });
 
-            function fallbackCopyText(text) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                ta.setSelectionRange(0, text.length);
-                let ok = false;
-                try {
-                    ok = document.execCommand('copy');
-                } catch {
-                    ok = false;
-                }
-                document.body.removeChild(ta);
-                return ok;
-            }
-
+            // Tab 1 sticky CTA
             document.getElementById('openCoupangAllBtn').addEventListener('click', async () => {
-                const remaining = aggregatedItems.filter(it => !checkedMap[it.name]);
+                const wm = getWeekCheckedMap();
+                const remaining = aggregatedItems.filter(it => !wm[it.name]);
                 if (remaining.length === 0) return;
-
                 const clipboardText = remaining.map(it => `${it.name} ${it.qtyLabel}`).join('\n');
-                let copied = false;
-
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    try {
-                        await navigator.clipboard.writeText(clipboardText);
-                        copied = true;
-                    } catch {
-                        copied = fallbackCopyText(clipboardText);
-                    }
-                } else {
-                    copied = fallbackCopyText(clipboardText);
-                }
-
-                if (copied) {
-                    showToast(`남은 재료 ${remaining.length}개 목록을 복사했어요. 쿠팡에서 장보세요.`);
-                } else {
-                    showToast('목록 복사에 실패했어요. 쿠팡으로 이동할게요.');
-                }
+                const copied = await copyText(clipboardText);
+                showToast(copied
+                    ? `남은 재료 ${remaining.length}개 복사됨 · 쿠팡으로 이동해요.`
+                    : '목록 복사에 실패했어요. 쿠팡으로 이동해요.');
                 window.open(buildCoupangUrl(remaining[0].name), '_blank', 'noopener,noreferrer');
+            });
+
+            // Tab 2 sticky copy button
+            document.getElementById('copyMealkitBtn').addEventListener('click', async () => {
+                const selected = activeMealkitItems.filter(it => mealkitCheckedMap[it.id]);
+                if (selected.length === 0) return;
+                const text = selected.map(it => it.name).join('\n');
+                const copied = await copyText(text);
+                showToast(copied ? `선택한 ${selected.length}개 목록을 복사했어요.` : '목록 복사에 실패했어요.');
             });
 
             render();

@@ -1906,6 +1906,32 @@
             ]
         };
 
+        function buildConvenienceQuery(item, fallbackKeyword, usedSet) {
+            if (item && item.query && String(item.query).trim()) return String(item.query).trim();
+            if (item && item.q && String(item.q).trim()) return String(item.q).trim();
+            const rawTitle = item && item.title ? String(item.title).trim() : '';
+            if (!rawTitle) return fallbackKeyword || '편의점';
+            const parts = rawTitle
+                .split('+')
+                .map(p => p
+                    .replace(/\([^)]*\)/g, '')
+                    .replace(/\s+\d+(?:개|알|팩|봉|컵|줄|조각|병|캔)$/, '')
+                    .replace(/\s+반\s*공기$/, '')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                )
+                .filter(Boolean);
+            let q = parts.length >= 2 ? `${parts[0]} ${parts[1]}` : (parts[0] || rawTitle);
+            if (!q.startsWith('편의점')) {
+                q = `편의점 ${q}`;
+            }
+            if (usedSet && usedSet.has(q) && parts.length >= 3) {
+                q = `${q} ${parts[2]}`;
+            }
+            if (usedSet) usedSet.add(q);
+            return q;
+        }
+
         function getWeekConvenienceCombos(dietKey, profile) {
             const base = Array.isArray(profile.convenience) ? profile.convenience : [];
             const extra = Array.isArray(EXTRA_CONVENIENCE[dietKey]) ? EXTRA_CONVENIENCE[dietKey] : [];
@@ -2302,6 +2328,7 @@
             const convKeyword = CONV_QUERIES[dietKey] || '편의점';
 
             const weekCombos = getWeekConvenienceCombos(dietKey, profile);
+            const usedCvsQueries = new Set();
             const cvsRows = document.createElement('div');
             cvsRows.className = 'cat-rows';
             weekCombos.forEach(c => {
@@ -2321,17 +2348,19 @@
                 const btnStack = document.createElement('div');
                 btnStack.className = 'eats-stack';
 
+                const rowQuery = buildConvenienceQuery(c, convKeyword, usedCvsQueries);
+
                 const cpEatsBtn = document.createElement('button');
                 cpEatsBtn.type = 'button';
                 cpEatsBtn.className = 'pill-eats';
                 cpEatsBtn.textContent = '쿠팡이츠 ↗';
-                cpEatsBtn.addEventListener('click', () => handleCoupangEatsClick(c.query || convKeyword));
+                cpEatsBtn.addEventListener('click', () => handleCoupangEatsClick(rowQuery));
 
                 const baeminBtn = document.createElement('button');
                 baeminBtn.type = 'button';
                 baeminBtn.className = 'pill-baemin';
                 baeminBtn.textContent = '배민 ↗';
-                baeminBtn.addEventListener('click', () => handleBaeminClick(c.query || convKeyword));
+                baeminBtn.addEventListener('click', () => handleBaeminClick(rowQuery));
 
                 btnStack.append(cpEatsBtn, baeminBtn);
                 row.append(info, btnStack);

@@ -2354,6 +2354,27 @@
             content.replaceChildren(frag);
         }
 
+        const DELIVERY_APPS = {
+            coupangeats: {
+                name: '쿠팡이츠',
+                scheme: 'coupangeats://',
+                schemeName: 'coupangeats',
+                androidPkg: 'com.coupang.mobile.eats',
+                playStoreUrl: 'https://play.google.com/store/apps/details?id=com.coupang.mobile.eats',
+                appStoreUrl: 'https://apps.apple.com/kr/app/id1445504255',
+                webUrl: 'https://www.coupangeats.com/'
+            },
+            baemin: {
+                name: '배민',
+                scheme: 'baemin://',
+                schemeName: 'baemin',
+                androidPkg: 'com.sampleapp',
+                playStoreUrl: 'https://play.google.com/store/apps/details?id=com.sampleapp',
+                appStoreUrl: 'https://apps.apple.com/kr/app/id378084485',
+                webUrl: 'https://www.baemin.com/'
+            }
+        };
+
         function isAndroidWebView() {
             const ua = navigator.userAgent || '';
             return Boolean(window.AndroidApp) || (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
@@ -2364,67 +2385,120 @@
             return /Android/i.test(ua) && !isAndroidWebView();
         }
 
-        async function handleBaeminClick(menuName) {
-            await copyText(menuName);
+        function isIOS() {
+            const ua = navigator.userAgent || '';
+            return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        function buildAndroidIntentUrl(cfg) {
+            return `intent://#Intent;scheme=${cfg.schemeName};package=${cfg.androidPkg};S.browser_fallback_url=${encodeURIComponent(cfg.playStoreUrl)};end`;
+        }
+
+        function triggerHiddenScheme(schemeUrl) {
+            try {
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                iframe.src = schemeUrl;
+                document.body.appendChild(iframe);
+                setTimeout(() => {
+                    if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                }, 1200);
+            } catch {}
+        }
+
+        function scheduleAppFallback(query, fallbackUrl, secondaryWebUrl) {
+            let done = false;
+            let timer = null;
+
+            const cleanup = () => {
+                if (timer !== null) {
+                    clearTimeout(timer);
+                    timer = null;
+                }
+                document.removeEventListener('visibilitychange', onHide);
+                window.removeEventListener('pagehide', onCancel);
+                window.removeEventListener('blur', onCancel);
+            };
+
+            const onCancel = () => {
+                done = true;
+                cleanup();
+            };
+
+            const onHide = () => {
+                if (document.hidden || document.visibilityState === 'hidden') {
+                    onCancel();
+                }
+            };
+
+            document.addEventListener('visibilitychange', onHide);
+            window.addEventListener('pagehide', onCancel);
+            window.addEventListener('blur', onCancel);
+
+            timer = setTimeout(() => {
+                if (done || document.hidden || document.visibilityState === 'hidden') {
+                    cleanup();
+                    return;
+                }
+                done = true;
+                cleanup();
+                showToast(`${query} 복사됨 · 설치 페이지로 이동합니다`);
+                const target = fallbackUrl || secondaryWebUrl;
+                try {
+                    const win = window.open(target, '_blank', 'noopener,noreferrer');
+                    if (!win && target) {
+                        window.location.href = target;
+                    }
+                } catch {
+                    if (secondaryWebUrl) {
+                        window.location.href = secondaryWebUrl;
+                    }
+                }
+            }, 1400);
+        }
+
+        async function openDeliveryApp(cfg, query) {
+            const safeQuery = String(query || '').trim();
+            await copyText(safeQuery);
 
             if (isAndroidWebView()) {
-                showToast(`${menuName} 복사됨 · 배민 앱에 붙여넣으세요`);
+                showToast(`${safeQuery} 복사됨 · ${cfg.name} 여는 중`);
                 setTimeout(() => {
-                    try {
-                        const iframe = document.createElement('iframe');
-                        iframe.style.display = 'none';
-                        iframe.src = 'baemin://';
-                        document.body.appendChild(iframe);
-                        setTimeout(() => {
-                            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-                        }, 1200);
-                    } catch {}
+                    scheduleAppFallback(safeQuery, cfg.playStoreUrl, cfg.webUrl);
+                    triggerHiddenScheme(cfg.scheme);
                 }, 150);
                 return;
             }
 
             if (isAndroidBrowser()) {
-                showToast(`${menuName} 복사됨 · 배민 여는 중`);
+                showToast(`${safeQuery} 복사됨 · ${cfg.name} 여는 중`);
                 setTimeout(() => {
-                    window.location.href = 'intent://#Intent;scheme=baemin;package=com.sampleapp;S.browser_fallback_url=https%3A%2F%2Fwww.baemin.com%2F;end';
+                    const intentUrl = buildAndroidIntentUrl(cfg);
+                    scheduleAppFallback(safeQuery, cfg.playStoreUrl, cfg.webUrl);
+                    window.location.href = intentUrl;
                 }, 150);
                 return;
             }
 
-            showToast(`${menuName} 복사됨 · 배민 웹으로 이동`);
-            setTimeout(() => {
-                window.open('https://www.baemin.com/', '_blank', 'noopener,noreferrer');
-            }, 150);
+            if (isIOS()) {
+                showToast(`${safeQuery} 복사됨 · ${cfg.name} 여는 중`);
+                setTimeout(() => {
+                    scheduleAppFallback(safeQuery, cfg.appStoreUrl, cfg.webUrl);
+                    triggerHiddenScheme(cfg.scheme);
+                }, 150);
+                return;
+            }
+
+            showToast(`${safeQuery} 복사됨 · ${cfg.name} 웹으로 이동`);
+            window.open(cfg.webUrl, '_blank', 'noopener,noreferrer');
         }
 
-        async function handleCoupangEatsClick(menuName) {
-            await copyText(menuName);
+        function handleBaeminClick(menuName) {
+            return openDeliveryApp(DELIVERY_APPS.baemin, menuName);
+        }
 
-            if (isAndroidWebView()) {
-                showToast(`${menuName} 복사됨 · 쿠팡이츠 여는 중`);
-                setTimeout(() => {
-                    try {
-                        const iframe = document.createElement('iframe');
-                        iframe.style.display = 'none';
-                        iframe.src = 'coupangeats://';
-                        document.body.appendChild(iframe);
-                        setTimeout(() => {
-                            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-                        }, 1200);
-                    } catch {}
-                    showToast(`${menuName} 복사됨 · 쿠팡이츠 앱에 붙여넣으세요`);
-                }, 150);
-                return;
-            }
-
-            showToast(`${menuName} 복사됨 · 쿠팡이츠 여는 중`);
-            setTimeout(() => {
-                if (isAndroidBrowser()) {
-                    window.location.href = 'intent://#Intent;scheme=coupangeats;package=com.coupang.mobile.eats;S.browser_fallback_url=https%3A%2F%2Fwww.coupangeats.com%2F;end';
-                } else {
-                    window.open('https://www.coupangeats.com/', '_blank', 'noopener,noreferrer');
-                }
-            }, 150);
+        function handleCoupangEatsClick(menuName) {
+            return openDeliveryApp(DELIVERY_APPS.coupangeats, menuName);
         }
 
         function updateBottomBars() {

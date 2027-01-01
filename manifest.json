@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "식단선생 - 30일 맞춤 식단",
   "short_name": "식단선생",
   "start_url": "./index.html",
